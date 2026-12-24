@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.hidden.menus</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Hidden Menus" name="hidden_menus"
+                      groups="base.group_erp_manager"
+                      invisible="share or role == 'group_system'">
+                    <button name="%(hidden_menu_copy_action)d" type="action"
+                            string="Copy to other users" class="btn-secondary mb-2"
+                            context="{'default_source_user_id': id}"
+                            invisible="not hidden_menu_ids"/>
+                    <field name="hidden_menu_ids">
+                        <list create="0">
+                            <field name="complete_name" string="Menu"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="menu_visibility_rule_view_list" model="ir.ui.view">
+        <field name="name">menu.visibility.rule.list</field>
+        <field name="model">menu.visibility.rule</field>
+        <field name="arch" type="xml">
+            <list string="Menu Visibility Rules">
+                <field name="name"/>
+                <field name="menu_ids" widget="many2many_tags"/>
+                <field name="user_ids" widget="many2many_tags"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="menu_visibility_rule_view_form" model="ir.ui.view">
+        <field name="name">menu.visibility.rule.form</field>
+        <field name="model">menu.visibility.rule</field>
+        <field name="arch" type="xml">
+            <form string="Menu Visibility Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales team: no reporting"/></h1>
+                    </div>
+                    <group>
+                        <group string="Hide from">
+                            <field name="user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Exceptions">
+                            <field name="except_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="except_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Menus to Hide" name="menus">
+                            <p class="text-muted">
+                                Sub-menus are hidden with their parent. Administrators always see every menu.
+                            </p>
+                            <field name="menu_ids">
+                                <list create="0">
+                                    <field name="complete_name" string="Menu"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Why does this rule exist?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="menu_visibility_rule_view_search" model="ir.ui.view">
+        <field name="name">menu.visibility.rule.search</field>
+        <field name="model">menu.visibility.rule</field>
+        <field name="arch" type="xml">
+            <search string="Menu Visibility Rules">
+                <field name="name"/>
+                <field name="menu_ids"/>
+                <field name="user_ids"/>
+                <field name="group_ids"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="menu_visibility_rule_action" model="ir.actions.act_window">
+        <field name="name">Menu Visibility Rules</field>
+        <field name="res_model">menu.visibility.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a menu visibility rule</p>
+            <p>Choose the menus to hide, then the users or groups who should not see them.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_visibility_rule_menu"
+              name="Menu Visibility Rules"
+              parent="base.menu_users"
+              action="menu_visibility_rule_action"
+              groups="base.group_erp_manager"
+              sequence="20"/>
+
+</odoo>

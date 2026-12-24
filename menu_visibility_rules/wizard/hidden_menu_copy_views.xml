@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hidden_menu_copy_view_form" model="ir.ui.view">
+        <field name="name">hidden.menu.copy.form</field>
+        <field name="model">hidden.menu.copy</field>
+        <field name="arch" type="xml">
+            <form string="Copy Hidden Menus">
+                <p class="text-muted">
+                    Copies the menus of the Hidden Menus tab. Visibility rules are
+                    not copied: add the users to the rule instead.
+                </p>
+                <group>
+                    <field name="source_user_id" options="{'no_create': True}"/>
+                    <field name="target_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="mode" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_copy" type="object" string="Copy" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="hidden_menu_copy_action" model="ir.actions.act_window">
+        <field name="name">Copy Hidden Menus</field>
+        <field name="res_model">hidden.menu.copy</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

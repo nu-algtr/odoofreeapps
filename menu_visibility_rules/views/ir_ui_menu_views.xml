@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="edit_menu_access" model="ir.ui.view">
+        <field name="name">ir.ui.menu.form.visibility</field>
+        <field name="model">ir.ui.menu</field>
+        <field name="inherit_id" ref="base.edit_menu_access"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Hidden From" name="hidden_from">
+                    <group>
+                        <field name="hidden_for_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="visibility_rule_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
