@@ -230,7 +230,7 @@
                     <field name="vendor_code" optional="show"/>
                 </xpath>
                 <xpath expr="//list/field[@name='user_id']" position="after">
-                    <field name="is_approved" optional="show"/>
+                    <field name="is_approved" optional="show" readonly="1"/>
                     <field name="state" optional="hide"/>
                 </xpath>
             </field>

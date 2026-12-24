@@ -162,9 +162,26 @@ class ResPartner(models.Model):
             'purchase_remarks', 'purchase_terms_conditions', 'purchase_transport_mode',
         ]
 
+    def _approval_fields(self):
+        """Fields that only the approval buttons may change."""
+        return ['state', 'is_approved', 'approver_user_id']
+
+    def _bypass_approved_lock(self):
+        """Return ``self`` in an environment allowed to skip the lock."""
+        return self.sudo().with_context(skip_approved_lock=True)
+
     def _check_approved_lock(self, vals):
-        if self.env.context.get('skip_approved_lock'):
+        # An RPC client can send any context key but never superuser mode, so
+        # the context key alone must not open the lock.
+        if self.env.su and self.env.context.get('skip_approved_lock'):
             return
+        for fname in self._approval_fields():
+            if fname in vals and any(
+                    self._fields[fname].convert_to_write(partner[fname], partner)
+                    != (vals[fname] or False) for partner in self):
+                raise UserError(_(
+                    'The approval status cannot be changed directly. Use the'
+                    ' "Approve Partner" and "Set to Draft" buttons.'))
         locked_fields = set(self._approved_locked_fields())
         modifying_fields = set(vals.keys()) & locked_fields
         if not modifying_fields:
@@ -196,12 +213,18 @@ class ResPartner(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        partners = super().create(vals_list)
-        if self.env.context.get('import_file') or self.env.context.get('install_mode'):
-            for partner, vals in zip(partners, vals_list):
+        # Always create as draft (explicitly, so that default_* context keys
+        # cannot override it), then approve through the regular checks.
+        partners = super().create([
+            {**vals, 'state': 'draft', 'is_approved': False, 'approver_user_id': False}
+            for vals in vals_list
+        ])
+        is_import = self.env.context.get('import_file') or self.env.context.get('install_mode')
+        for partner, vals in zip(partners, vals_list):
+            if is_import:
                 partner._import_bank_details(vals)
-                if vals.get('is_approved') or vals.get('state') == 'approved':
-                    partner.with_context(force_approve=True).button_approve_partner()
+            if vals.get('is_approved') or vals.get('state') == 'approved':
+                partner.button_approve_partner()
         return partners
 
     def _import_bank_details(self, vals):
@@ -226,10 +249,11 @@ class ResPartner(models.Model):
     # ------------------------------------------------------------------
     def button_approve_partner(self):
         self.ensure_one()
+        self.check_access('write')
         self._check_approval_rights()
         self._check_mandatory_before_approval()
 
-        self.with_context(skip_approved_lock=True).write({
+        self._bypass_approved_lock().write({
             'state': 'approved',
             'is_approved': True,
             'approver_user_id': self.env.user.id,
@@ -298,7 +322,8 @@ class ResPartner(models.Model):
             raise UserError(_(
                 'You can not set this Partner to draft state. Only Partner'
                 ' Approvers can set it to draft for editing purpose.'))
-        self.with_context(skip_approved_lock=True).write({
+        self.check_access('write')
+        self._bypass_approved_lock().write({
             'state': 'draft',
             'is_approved': False,
             'approver_user_id': False,
@@ -315,7 +340,7 @@ class ResPartner(models.Model):
         return self.env.user.partner_id in self._approver_partners()
 
     def _check_approval_rights(self):
-        if self.env.context.get('force_approve'):
+        if self.env.su:  # server-side code and module data, never RPC
             return
         approvers = self._approver_partners()
         if not approvers:
@@ -356,7 +381,7 @@ class ResPartner(models.Model):
                     'partner_extension.customer_sequence',
                     'partner_extension.seq_customer_code', _('Customer'))
             if values:
-                partner.with_context(skip_approved_lock=True).write(values)
+                partner._bypass_approved_lock().write(values)
 
     def _next_code(self, parameter, fallback_xmlid, label):
         sequence_id = self.env['ir.config_parameter'].sudo().get_param(parameter)
