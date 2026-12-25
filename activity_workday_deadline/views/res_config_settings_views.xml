@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.workday.deadline</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Activity Workday Deadline" name="activity_workday_deadline"
+                     logo="/activity_workday_deadline/static/description/icon.png" groups="base.group_system">
+                    <block title="Activity Deadlines">
+                        <setting id="activity_workday" company_dependent="1"
+                                 help="Deadlines calculated by Odoo skip weekends and public holidays. Dates chosen by people are kept.">
+                            <field name="activity_workday_enabled"/>
+                            <div class="content-group mt-3" invisible="not activity_workday_enabled">
+                                <div class="row">
+                                    <label for="activity_workday_basis" class="col-lg-5 o_light_label"/>
+                                    <field name="activity_workday_basis"/>
+                                </div>
+                                <div class="row mt-1">
+                                    <label for="activity_workday_calendar_id" class="col-lg-5 o_light_label"/>
+                                    <field name="activity_workday_calendar_id"/>
+                                </div>
+                                <div class="row mt-1" invisible="not activity_workday_flexible and activity_workday_basis != 'employee'">
+                                    <label for="activity_workday_weekend" class="col-lg-5 o_light_label"/>
+                                    <field name="activity_workday_weekend"/>
+                                </div>
+                                <div class="text-warning mt-2" invisible="activity_workday_calendar_id">
+                                    This company has no working hours, so its deadlines are not moved.
+                                </div>
+                                <button name="action_activity_workday_holidays" type="object" class="btn-link mt-2 ps-0"
+                                        string="Public Holidays" icon="oi-arrow-right"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
