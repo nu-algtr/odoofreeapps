@@ -1,0 +1,595 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ai_exclusive_theme
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-14 02:24+0000\n"
+"PO-Revision-Date: 2026-07-14 02:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/color_field.xml:0
+msgid "#RRGGBB"
+msgstr "#RRGGBB"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Accepted formats: JPG, "
+"PNG, SVG."
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Formats acceptés : JPG, "
+"PNG, SVG."
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Applied as the home-"
+"screen background. The page reloads."
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Appliqué comme fond de "
+"l'écran d'accueil. La page se recharge."
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "App names"
+msgstr "Noms des applications"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Aurora"
+msgstr "Aurora"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/navbar.xml:0
+msgid "Back to app"
+msgstr "Retour à l'application"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Backend Colors"
+msgstr "Couleurs du backend"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Background"
+msgstr "Arrière-plan"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Background Image"
+msgstr "Image d'arrière-plan"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Background image for the home dashboard"
+msgstr "Image d'arrière-plan pour le tableau de bord d'accueil"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Brand"
+msgstr "Marque"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_brand_dark
+msgid "Brand Dark Color"
+msgstr "Couleur de marque (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_brand_light
+msgid "Brand Light Color"
+msgstr "Couleur de marque (clair)"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Buttons &amp; alerts"
+msgstr "Boutons et alertes"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/color_field.js:0
+msgid "Color"
+msgstr "Couleur"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_exclusive_theme_color_assets_editor
+msgid "Color Assets Editor"
+msgstr "Éditeur d'assets de couleur"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__color_scheme
+msgid "Color Scheme"
+msgstr "Schéma de couleurs"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
+msgid "Color scheme"
+msgstr "Schéma de couleurs"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "Ctrl+K"
+msgstr "Ctrl+K"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Customize the dark mode appearance"
+msgstr "Personnalisez l'apparence du mode sombre"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Customize the light mode appearance"
+msgstr "Personnalisez l'apparence du mode clair"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"Customize the palette for light and dark mode, side by side. Colors are "
+"grouped by what they affect."
+msgstr ""
+"Personnalisez la palette pour les modes clair et sombre, côte à côte. Les "
+"couleurs sont regroupées selon ce qu'elles affectent."
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Danger"
+msgstr "Danger"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_danger_dark
+msgid "Danger Dark Color"
+msgstr "Couleur de danger (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_danger_light
+msgid "Danger Light Color"
+msgstr "Couleur de danger (clair)"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__dark
+msgid "Dark"
+msgstr "Sombre"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Dark mode colors"
+msgstr "Couleurs du mode sombre"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Daylight"
+msgstr "Daylight"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__display_name
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_exclusive_theme_color_assets_editor__display_name
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.constraint,message:ai_exclusive_theme.constraint_home_app_sequence_user_menu_unique
+msgid "Each app can only have one sequence per user!"
+msgstr ""
+"Chaque application ne peut avoir qu'une seule séquence par utilisateur !"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "Esc"
+msgstr "Échap"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/color_field.xml:0
+msgid "Fine-tune"
+msgstr "Réglage fin"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Forest"
+msgstr "Forest"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/navbar.xml:0
+msgid "Go to Home"
+msgstr "Aller à l'accueil"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+msgid "Good afternoon"
+msgstr "Bon après-midi"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+msgid "Good evening"
+msgstr "Bonsoir"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+msgid "Good morning"
+msgstr "Bonjour"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Graphite"
+msgstr "Graphite"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_ir_http
+msgid "HTTP Routing"
+msgstr "Routage HTTP"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Hacienda"
+msgstr "Hacienda"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+#: model:ir.actions.client,name:ai_exclusive_theme.action_home_screen
+msgid "Home"
+msgstr "Accueil"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_home_app_text_dark
+msgid "Home App Text Dark Color"
+msgstr "Couleur du texte des applications d'accueil (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_home_app_text_light
+msgid "Home App Text Light Color"
+msgstr "Couleur du texte des applications d'accueil (clair)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__home_background_image
+msgid "Home Background Image"
+msgstr "Image d'arrière-plan"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_home_app_sequence
+msgid "Home Screen App Sequence"
+msgstr "Séquence des applications de l'écran d'accueil"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Home Screen Background"
+msgstr "Arrière-plan de l'écran d'accueil"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Executive Theme"
+msgstr "Thème de l'écran d'accueil"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Home screen"
+msgstr "Écran d'accueil"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Horizon"
+msgstr "Horizon"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__id
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_exclusive_theme_color_assets_editor__id
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_http__id
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "Icon size (small / medium / large)"
+msgstr "Taille des icônes (petite / moyenne / grande)"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Info"
+msgstr "Infos"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_info_dark
+msgid "Info Dark Color"
+msgstr "Couleur d'info (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_info_light
+msgid "Info Light Color"
+msgstr "Couleur d'info (clair)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__light
+msgid "Light"
+msgstr "Clair"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Light mode colors"
+msgstr "Couleurs du mode clair"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Linen"
+msgstr "Linen"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menu"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__menu_id
+msgid "Menu/App"
+msgstr "Menu/Application"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Midnight"
+msgstr "Midnight"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Navbar &amp; sidebar"
+msgstr "Barre de navigation et barre latérale"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_bg_dark
+msgid "Navbar Background Dark Color"
+msgstr "Couleur d'arrière-plan de la barre de navigation (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_bg_light
+msgid "Navbar Background Light Color"
+msgstr "Couleur d'arrière-plan de la barre de navigation (clair)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_text_dark
+msgid "Navbar Text Dark Color"
+msgstr "Couleur du texte de la barre de navigation (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_text_light
+msgid "Navbar Text Light Color"
+msgstr "Couleur du texte de la barre de navigation (clair)"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "No results"
+msgstr "Aucun résultat"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Ocean"
+msgstr "Ocean"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/color_field.js:0
+msgid "Pick a colour"
+msgstr "Choisissez une couleur"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Plum"
+msgstr "Plum"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Porcelain"
+msgstr "Porcelain"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Primary"
+msgstr "Primaire"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_primary_dark
+msgid "Primary Dark Color"
+msgstr "Couleur primaire (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_primary_light
+msgid "Primary Light Color"
+msgstr "Couleur primaire (clair)"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Reset dark colors"
+msgstr "Réinitialiser les couleurs sombres"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Reset light colors"
+msgstr "Réinitialiser les couleurs claires"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__schedule
+msgid "Scheduled"
+msgstr "Programmé"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "Search menus, reports, options..."
+msgstr "Rechercher menus, rapports, options..."
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Slate"
+msgstr "Slate"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Success"
+msgstr "Succès"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_success_dark
+msgid "Success Dark Color"
+msgstr "Couleur de succès (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_success_light
+msgid "Success Light Color"
+msgstr "Couleur de succès (clair)"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Sunset"
+msgstr "Sunset"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__auto
+msgid "System"
+msgstr "Système"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Text & icons"
+msgstr "Texte et icônes"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
+msgid "Theme"
+msgstr "Thème"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"Thirteen bundled wallpapers — six colour-matched to the theme palettes, "
+"three signature backgrounds and four light business looks. One click "
+"applies."
+msgstr "Treize fonds d'écran inclus — six assortis aux palettes du thème, trois arrière-plans signature et quatre styles clairs professionnels. Un clic suffit."
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "Try a different search term"
+msgstr "Essayez un autre terme de recherche"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"Upload a custom image for the home screen background. Recommended 1920×1080 "
+"or larger."
+msgstr ""
+"Téléchargez une image personnalisée pour l'arrière-plan de l'écran "
+"d'accueil. Recommandé : 1920×1080 ou plus."
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__user_id
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: ai_exclusive_theme
+#: model:ir.model,name:ai_exclusive_theme.model_res_users_settings
+msgid "User Settings"
+msgstr "Paramètres utilisateur"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Wallpaper Gallery"
+msgstr "Galerie de fonds d'écran"
+
+#. module: ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+msgid "Warning"
+msgstr "Avertissement"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_warning_dark
+msgid "Warning Dark Color"
+msgstr "Couleur d'avertissement (sombre)"
+
+#. module: ai_exclusive_theme
+#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_warning_light
+msgid "Warning Light Color"
+msgstr "Couleur d'avertissement (clair)"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "What would you like to do today?"
+msgstr "Que souhaitez-vous faire aujourd'hui ?"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "close"
+msgstr "fermer"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "navigate"
+msgstr "naviguer"
+
+#. module: ai_exclusive_theme
+#. odoo-javascript
+#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+msgid "open"
+msgstr "ouvrir"
