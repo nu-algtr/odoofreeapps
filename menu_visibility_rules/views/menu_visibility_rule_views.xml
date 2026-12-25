@@ -42,7 +42,7 @@
                             <p class="text-muted">
                                 Sub-menus are hidden with their parent. Administrators always see every menu.
                             </p>
-                            <field name="menu_ids">
+                            <field name="menu_ids" context="{'ir.ui.menu.full_list': True}">
                                 <list create="0">
                                     <field name="complete_name" string="Menu"/>
                                 </list>
@@ -63,7 +63,7 @@
         <field name="arch" type="xml">
             <search string="Menu Visibility Rules">
                 <field name="name"/>
-                <field name="menu_ids"/>
+                <field name="menu_ids" context="{'ir.ui.menu.full_list': True}"/>
                 <field name="user_ids"/>
                 <field name="group_ids"/>
                 <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>

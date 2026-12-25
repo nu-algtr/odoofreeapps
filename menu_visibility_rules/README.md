@@ -1,6 +1,6 @@
 # Menu Visibility Rules
 
-Hide Odoo 19 menus by user or by group. Depends on `base` only, so it runs on
+Hide Odoo 18 menus by user or by group. Depends on `base` only, so it runs on
 Community and Enterprise.
 
 ## Use

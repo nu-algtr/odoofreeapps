@@ -1,7 +1,7 @@
-# partner_extension (Odoo 19)
+# algtr_is_customer_is_vendor (Odoo 18)
 
 Migration of the EcoClean **Contacts** customisation from Odoo 14
-(`odoo14/ecoclean-addons`) to Odoo 19.
+(`odoo14/ecoclean-addons`) to Odoo 18.
 
 In Odoo 14 the Contacts surface was customised from seven addons, each
 inheriting `res.partner` and each xpath-ing into `base.view_partner_form`.
@@ -19,50 +19,36 @@ This module consolidates them, except the Indian localisation
 
 ## Framework changes applied
 
-| Odoo 14 | Odoo 19 |
+| Odoo 14 | Odoo 18 |
 | --- | --- |
 | `attrs="{'readonly': [('state','=','approved')]}"` | `readonly="state == 'approved'"` |
 | `<tree>`, `view_mode="tree,form"` | `<list>`, `view_mode="list,form"` |
 | `<div class="oe_chatter">` | `<chatter/>` |
-| `res.users.groups_id` | `res.users.group_ids` |
-| `res.groups.users` | `res.groups.user_ids` (via `user.has_group()`) |
-| `res.groups.category_id` (`ir.module.category`) | `res.groups.privilege_id` (`res.groups.privilege`) |
 | `name_get()` | `_compute_display_name()` |
 | `res.partner._get_name()` | folded into `_compute_display_name()` |
 | `@api.model def create(self, vals)` | `@api.model_create_multi def create(self, vals_list)` |
-| `_sql_constraints = [...]` | `models.Constraint(...)` |
 | `track_visibility='onchange'`, `tracking=3` | `tracking=True` |
 | `bg_color="bg-info"` | `bg_color="text-bg-info"` |
 | settings `div[@data-key]` + `o_setting_box` | `<app>` / `<block>` / `<setting>` |
-| `res.partner.title` in `base` | removed in Odoo 19 - model and field re-created here |
 
-## View anchors that had to move
+## View anchors
 
-Odoo 19 rebuilt the partner form, so several Odoo 14 anchors no longer exist:
+* The **Vendor Code / Customer Code / Employee ID** sit in a row under the
+  contact name inside `div.oe_title`.
+* The classification flags are appended to the address group, found through
+  `span[@name='address_name']`. Do not anchor on `vat`: `base_vat` moves it.
+* `industry_id` is moved, not replaced, from Sales & Purchase to below the tags.
+* `birth_date`, `anniversary_date`, `department_id`, `fax_no` and `region_id`
+  sit in their own groups in the Contacts sub-form, before the notes.
+* The contact list inheritance anchors on `complete_name`.
 
-* `div.oe_title` - gone. The **Vendor Code / Customer Code / Employee ID** now
-  sit in a row under the contact name inside `div.mb8`.
-* `mobile` - the field no longer exists on `res.partner`. `birth_date`,
-  `anniversary_date`, `department_id`, `fax_no` and `region_id` now sit in
-  their own groups in the Contacts sub-form.
-* `title` - Odoo 19 removed `res.partner.title` from base entirely, the
-  **model as well as the field**. Both are re-created here
-  (`models/res_partner_title.py`, same shape base used to ship, so Odoo 14
-  title data maps across unchanged) with a **Titles** menu under
-  Contacts > Configuration and five default titles in
-  `data/res_partner_title_data.xml`.
-* `base.res_partner_view_form_private` - the view no longer exists; the
-  `hr_extension` override of it was dropped.
-* `div[hasclass('alert')]` - Odoo 19's duplicate warning also covers the
-  company registry, so it is no longer removed.
-* The base contact **list** view in this Odoo build shows `complete_name`, not
-  `display_name`; the list inheritance anchors on `complete_name`.
+## Differences from the Odoo 19 version
 
-Anchors that still hold and are used as-is: `page[@name='sales_purchases']`,
-`group[@name='sale']`, `page[@name='internal_notes']`,
-`page[@name='accounting']`, `contacts.action_contacts`,
-`contacts.res_partner_menu_config`, `account.res_partner_action_customer`,
-`account.res_partner_action_supplier`.
+* `res.partner.title` and its default titles come from `base`; the 19.0 version
+  has to re-create them.
+* `mobile` exists on 18 and is locked on approval like `phone`.
+* `_sql_constraints` instead of `models.Constraint`, `groups_id` instead of
+  `group_ids`, `ir.module.category` instead of `res.groups.privilege`.
 
 ## Deliberate design changes
 
@@ -92,10 +78,9 @@ approved status onto an existing draft contact is refused.
 twice - plain stored fields in `partner_extension`, computed from
 `hr.employee.address_home_id` in `hr_extension` - so behaviour depended on
 module load order. They are plain stored fields here.
-`hr.employee.address_home_id` no longer exists in Odoo 19 (the private address
-moved to `hr.version`, and the partner link is `work_contact_id`), so there was
-nothing to port; if the flag should follow an employee record again, add that
-in an `hr`-dependent addon.
+`hr.employee.address_home_id` no longer exists in Odoo 18 (the partner link is
+`work_contact_id`), so there was nothing to port; if the flag should follow an
+employee record again, add that in an `hr`-dependent addon.
 
 **`is_child` recomputes, and no longer hides the classification flags.** It was
 declared `compute=..., store=True` but decorated `@api.constrains('parent_id')`,
@@ -118,10 +103,9 @@ the vendor code, `crm_extension` the customer code - and load order decided
 which won. The consolidated `_compute_display_name` prefixes the **vendor**
 code for `show_vat`, and the customer code plus city for `show_code_city`.
 
-**The set-to-draft group has a privilege.** Odoo 19 grants groups on the user
-form through `res.groups.privilege`; a group without one is reachable only from
-Settings > Technical > Groups. The module ships a **Partner Approval**
-privilege so *Allow Partner Set to Draft* appears with the other access rights.
+**The set-to-draft group has its own category.** The module ships a **Partner
+Approval** category so *Allow Partner Set to Draft* appears on the user form
+with the other access rights.
 
 **Approval e-mail is a template.** `button_ask_partner_approval` used to build
 `mail.mail` records with inline HTML; it now renders
@@ -165,10 +149,6 @@ approved partner even if they are not approvers.
   business data.
 * Materialise `employee_code` values that the Odoo 14 `hr_extension` compute
   produced into the stored column.
-* Re-create the partner titles used in Odoo 14 (they lived under
-  `base.res_partner_title_*`, which no longer exists) and re-point
-  `res_partner.title`. Five common titles ship with this module as
-  `partner_extension.res_partner_title_*`.
 * Re-point the code sequences and set each `number_next` past the highest
   existing code.
 * `bank_name` and `account_no` on the partner remain import-only
@@ -180,4 +160,4 @@ approved partner even if they are not approvers.
 `tests/test_partner_approval.py` covers the approval round trip, approver
 checks, the server-side lock and creating or importing approved contacts:
 
-    odoo-bin -d <test_db> -i partner_extension --test-tags /partner_extension --stop-after-init
+    odoo-bin -d <test_db> -i algtr_is_customer_is_vendor --test-tags /algtr_is_customer_is_vendor --stop-after-init

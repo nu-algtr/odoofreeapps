@@ -26,8 +26,10 @@ class IrUiMenu(models.Model):
         )
         if not hidden_menus:
             return visible_ids
-        hidden_ids = set(self.sudo().with_context(active_test=False).search(
-            [('id', 'child_of', hidden_menus.ids)]).ids)
+        # Without `full_list`, searching menus filters them through this very method.
+        all_menus = self.sudo().with_context(
+            **{'active_test': False, 'ir.ui.menu.full_list': True})
+        hidden_ids = set(all_menus.search([('id', 'child_of', hidden_menus.ids)]).ids)
         return self._drop_empty_folders(visible_ids - hidden_ids)
 
     @api.model

@@ -25,13 +25,13 @@
         <!-- Point the configuration at the sequences shipped above so the
              module works out of the box; Settings can override either one. -->
         <record id="param_vendor_sequence" model="ir.config_parameter">
-            <field name="key">partner_extension.vendor_sequence</field>
-            <field name="value" eval="ref('partner_extension.seq_vendor_code')"/>
+            <field name="key">algtr_is_customer_is_vendor.vendor_sequence</field>
+            <field name="value" eval="ref('algtr_is_customer_is_vendor.seq_vendor_code')"/>
         </record>
 
         <record id="param_customer_sequence" model="ir.config_parameter">
-            <field name="key">partner_extension.customer_sequence</field>
-            <field name="value" eval="ref('partner_extension.seq_customer_code')"/>
+            <field name="key">algtr_is_customer_is_vendor.customer_sequence</field>
+            <field name="value" eval="ref('algtr_is_customer_is_vendor.seq_customer_code')"/>
         </record>
 
     </data>

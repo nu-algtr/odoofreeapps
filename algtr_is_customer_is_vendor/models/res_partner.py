@@ -42,7 +42,6 @@ class ResPartner(models.Model):
     # ------------------------------------------------------------------
     # Contact details
     # ------------------------------------------------------------------
-    title = fields.Many2one('res.partner.title', string='Title')
     birth_date = fields.Date(string='Birth Date')
     anniversary_date = fields.Date(string='Anniversary Date')
     fax_no = fields.Char(string='Fax No')
@@ -70,21 +69,17 @@ class ResPartner(models.Model):
     bank_name = fields.Char(string='Bank Name')
     account_no = fields.Char(string='Account Number')
 
-    _employee_code_unique = models.Constraint(
-        'unique(employee_code)',
-        'Another Partner exists in the system with the same Employee ID.'
-        ' Employee ID should be unique.',
-    )
-    _customer_code_unique = models.Constraint(
-        'unique(customer_code)',
-        'Another Partner exists in the system with the same Customer Code.'
-        ' Customer Code should be unique.',
-    )
-    _vendor_code_unique = models.Constraint(
-        'unique(vendor_code)',
-        'Another Partner exists in the system with the same Vendor Code.'
-        ' Vendor Code should be unique.',
-    )
+    _sql_constraints = [
+        ('employee_code_unique', 'unique(employee_code)',
+         'Another Partner exists in the system with the same Employee ID.'
+         ' Employee ID should be unique.'),
+        ('customer_code_unique', 'unique(customer_code)',
+         'Another Partner exists in the system with the same Customer Code.'
+         ' Customer Code should be unique.'),
+        ('vendor_code_unique', 'unique(vendor_code)',
+         'Another Partner exists in the system with the same Vendor Code.'
+         ' Vendor Code should be unique.'),
+    ]
 
     # ------------------------------------------------------------------
     # Computes
@@ -99,7 +94,7 @@ class ResPartner(models.Model):
     def _compute_approval_buttons(self):
         is_approver = self._current_user_is_approver()
         may_reset = is_approver or self.env.user.has_group(
-            'partner_extension.group_partner_set_to_draft')
+            'algtr_is_customer_is_vendor.group_partner_set_to_draft')
         for partner in self:
             partner.is_button_visible = is_approver
             partner.button_visible_draft = may_reset
@@ -107,14 +102,12 @@ class ResPartner(models.Model):
     @api.depends('complete_name', 'email', 'vat', 'state_id', 'country_id',
                  'commercial_company_name', 'customer_code', 'vendor_code', 'city')
     @api.depends_context(
-        'show_address', 'partner_show_db_id', 'show_email', 'show_vat', 'lang',
-        'formatted_display_name', 'show_code_city',
+        'show_address', 'partner_show_db_id', 'address_inline', 'show_email',
+        'show_vat', 'lang', 'show_code_city',
     )
     def _compute_display_name(self):
         super()._compute_display_name()
         context = self.env.context
-        if context.get('formatted_display_name'):
-            return
         for partner in self:
             if context.get('show_vat') and partner.vendor_code:
                 partner.display_name = f'[{partner.vendor_code}] {partner.display_name}'
@@ -140,7 +133,7 @@ class ResPartner(models.Model):
             'user_id', 'website',
             # address and contact
             'street', 'street2', 'city', 'state_id', 'zip', 'country_id',
-            'phone', 'email', 'fax_no',
+            'phone', 'mobile', 'email', 'fax_no',
             # codes and classification
             'is_customer', 'is_vendor', 'is_employee', 'customer_code',
             'vendor_code', 'employee_code', 'customers_vendor_code',
@@ -289,7 +282,7 @@ class ResPartner(models.Model):
                 ' Administrator to configure Partner Approvers.'))
 
         template = self.env.ref(
-            'partner_extension.mail_template_partner_approval_request',
+            'algtr_is_customer_is_vendor.mail_template_partner_approval_request',
             raise_if_not_found=False)
         for approver in approvers.filtered('email'):
             if template:
@@ -318,7 +311,7 @@ class ResPartner(models.Model):
     def button_draft(self):
         self.ensure_one()
         if not (self._current_user_is_approver() or self.env.user.has_group(
-                'partner_extension.group_partner_set_to_draft')):
+                'algtr_is_customer_is_vendor.group_partner_set_to_draft')):
             raise UserError(_(
                 'You can not set this Partner to draft state. Only Partner'
                 ' Approvers can set it to draft for editing purpose.'))
@@ -374,12 +367,12 @@ class ResPartner(models.Model):
             values = {}
             if partner.is_vendor and not partner.vendor_code:
                 values['vendor_code'] = partner._next_code(
-                    'partner_extension.vendor_sequence',
-                    'partner_extension.seq_vendor_code', _('Vendor'))
+                    'algtr_is_customer_is_vendor.vendor_sequence',
+                    'algtr_is_customer_is_vendor.seq_vendor_code', _('Vendor'))
             if partner.is_customer and not partner.customer_code:
                 values['customer_code'] = partner._next_code(
-                    'partner_extension.customer_sequence',
-                    'partner_extension.seq_customer_code', _('Customer'))
+                    'algtr_is_customer_is_vendor.customer_sequence',
+                    'algtr_is_customer_is_vendor.seq_customer_code', _('Customer'))
             if values:
                 partner._bypass_approved_lock().write(values)
 

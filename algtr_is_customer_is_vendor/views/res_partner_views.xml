@@ -37,7 +37,7 @@
                             invisible="not active or is_child or state == 'approved'"/>
                 </xpath>
 
-                <xpath expr="//div[hasclass('mb8')]//h1" position="after">
+                <xpath expr="//div[hasclass('oe_title')]//h1" position="after">
                     <div class="d-flex flex-wrap gap-3">
                         <div invisible="not is_vendor">
                             <label for="vendor_code" string="Vendor Code:" class="fw-bold me-1"/>
@@ -59,9 +59,8 @@
 
                 <!-- Commercial data, right column -->
                 <xpath expr="//group/group/field[@name='category_id']" position="after">
-                    <field name="industry_id" invisible="not is_company"
-                           options="{'no_create': True, 'no_create_edit': True}"
-                           readonly="state == 'approved'"/>
+                    <xpath expr="//page[@name='sales_purchases']//field[@name='industry_id']"
+                           position="move"/>
                     <field name="region_id"
                            options="{'no_create': True, 'no_create_edit': True}"
                            readonly="state == 'approved'"/>
@@ -69,26 +68,14 @@
                 </xpath>
 
                 <!-- Classification, under Company in the left column. -->
-                <xpath expr="//group/group/div[@colspan='2']" position="after">
+                <xpath expr="//span[@name='address_name']/.." position="inside">
                     <field name="is_child" invisible="1"/>
                     <field name="is_approved" invisible="1"/>
                     <field name="is_customer" readonly="state == 'approved'"/>
                     <field name="is_vendor" readonly="state == 'approved'"/>
                     <field name="is_employee" invisible="company_type == 'company'"
                            readonly="state == 'approved'"/>
-                    <field name="type" invisible="is_company"
-                           readonly="user_ids or state == 'approved'"/>
                 </xpath>
-
-                <xpath expr="//group/group/field[@name='function']" position="after">
-                    <field name="title" options="{'no_open': True, 'no_create': True}"
-                           placeholder="e.g. Mister" invisible="is_company"
-                           readonly="state == 'approved'"/>
-                </xpath>
-
-                <!-- Industry now lives beside the tags -->
-                <xpath expr="//page[@name='sales_purchases']//field[@name='industry_id']"
-                       position="replace"/>
 
                 <!-- Purchase tab: Purchase Terms related fields -->
                 <xpath expr="//group[@name='purchase']" position="inside">
@@ -104,14 +91,14 @@
                 </xpath>
 
                 <!-- Contact / address sub-form -->
-                <xpath expr="//field[@name='child_ids']/form//group[@name='other_info']"
+                <xpath expr="//field[@name='child_ids']/form//field[@name='comment']/.."
                        position="before">
-                    <group name="partner_extension_dates" invisible="type != 'contact'">
+                    <group name="algtr_is_customer_is_vendor_dates" invisible="type != 'contact'">
                         <field name="birth_date"/>
                         <field name="anniversary_date"/>
                         <field name="department_id"/>
                     </group>
-                    <group name="partner_extension_contact">
+                    <group name="algtr_is_customer_is_vendor_contact">
                         <field name="fax_no"/>
                         <field name="region_id"
                                options="{'no_create': True, 'no_create_edit': True}"/>
@@ -132,11 +119,11 @@
                 </xpath>
 
                 <!-- Locked once approved -->
-                <xpath expr="//div[hasclass('mb8')]//h1/field[@name='name'][1]"
+                <xpath expr="//div[hasclass('oe_title')]//h1/field[@id='company']"
                        position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </xpath>
-                <xpath expr="//div[hasclass('mb8')]//h1/field[@name='name'][2]"
+                <xpath expr="//div[hasclass('oe_title')]//h1/field[@id='individual']"
                        position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </xpath>
@@ -149,32 +136,46 @@
                 <field name="phone" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
+                <field name="mobile" position="attributes">
+                    <attribute name="readonly">state == 'approved'</attribute>
+                </field>
+                <field name="type" position="attributes">
+                    <attribute name="readonly">user_ids or state == 'approved'</attribute>
+                </field>
+                <field name="title" position="attributes">
+                    <attribute name="options">{'no_open': True, 'no_create': True}</attribute>
+                    <attribute name="readonly">state == 'approved'</attribute>
+                </field>
+                <field name="industry_id" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+                    <attribute name="readonly">state == 'approved'</attribute>
+                </field>
                 <field name="parent_id" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
                 <field name="street" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="street2" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="city" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="state_id" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="zip" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="country_id" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">(type == 'contact' and parent_id) or state == 'approved'</attribute>
                 </field>
                 <field name="function" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
                 <field name="vat" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
+                    <attribute name="readonly">parent_id or state == 'approved'</attribute>
                 </field>
                 <field name="website" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>

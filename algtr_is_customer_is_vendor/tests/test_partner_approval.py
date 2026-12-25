@@ -13,7 +13,7 @@ class TestPartnerApproval(TransactionCase):
         cls.approver = new_test_user(cls.env, 'pe_approver', groups=groups)
         cls.resetter = new_test_user(
             cls.env, 'pe_resetter',
-            groups=groups + ',partner_extension.group_partner_set_to_draft')
+            groups=groups + ',algtr_is_customer_is_vendor.group_partner_set_to_draft')
         cls.reader = new_test_user(cls.env, 'pe_reader', groups='base.group_user')
         cls.env.company.partner_approver_ids = cls.approver | cls.reader
         cls.partner = cls.env['res.partner'].create({
@@ -96,3 +96,11 @@ class TestPartnerApproval(TransactionCase):
         self.partner.country_id = False
         with self.assertRaises(ValidationError):
             self._approve()
+
+    def test_ask_for_approval(self):
+        self.env.company.partner_approver_ids = self.approver
+        self.partner.with_user(self.user).button_ask_partner_approval()
+        self.assertEqual(self.partner.state, 'draft')
+        self.assertIn(self.approver, self.partner.activity_ids.user_id)
+        self._approve()
+        self.assertFalse(self.partner.activity_ids)

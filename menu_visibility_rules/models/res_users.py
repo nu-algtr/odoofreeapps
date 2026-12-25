@@ -9,6 +9,15 @@ class ResUsers(models.Model):
         string='Hidden Menus', groups='base.group_erp_manager',
         help='Hidden from this user only, together with their sub-menus.')
 
+    sees_all_menus = fields.Boolean(
+        compute='_compute_sees_all_menus', groups='base.group_erp_manager',
+        help='Administrators are never affected by hidden menus.')
+
+    @api.depends('groups_id')
+    def _compute_sees_all_menus(self):
+        for user in self:
+            user.sees_all_menus = user.has_group('base.group_system')
+
     @api.model
     def _get_invalidation_fields(self):
         return super()._get_invalidation_fields() | {'hidden_menu_ids'}

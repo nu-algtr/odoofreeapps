@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
@@ -13,9 +15,9 @@ class TestMenuVisibility(TransactionCase):
         cls.lead = cls.env['res.groups'].create({
             'name': 'Team Lead', 'implied_ids': [Command.link(cls.team.id)]})
         cls.member_user = new_test_user(cls.env, 'mvr_member', groups='base.group_user')
-        cls.member_user.group_ids += cls.team
+        cls.member_user.groups_id += cls.team
         cls.lead_user = new_test_user(cls.env, 'mvr_lead', groups='base.group_user')
-        cls.lead_user.group_ids += cls.lead
+        cls.lead_user.groups_id += cls.lead
         cls.manager = new_test_user(
             cls.env, 'mvr_manager', groups='base.group_user,base.group_erp_manager')
         cls.admin = new_test_user(
@@ -88,8 +90,26 @@ class TestMenuVisibility(TransactionCase):
     def test_leaving_group(self):
         self._rule(self.other, group_ids=self.team.ids)
         self.assertNotIn(self.other, self._loaded(self.member_user))
-        self.member_user.group_ids -= self.team
+        self.member_user.groups_id -= self.team
         self.assertIn(self.other, self._loaded(self.member_user))
+
+    def test_menu_picker_lists_every_menu(self):
+        # A menu the manager cannot see must still be available to pick. The views pass this context to the menu fields.
+        self.manager.hidden_menu_ids = self.app
+        menus = self.env['ir.ui.menu'].with_user(self.manager)
+        self.assertNotIn(self.other, menus.search([]))
+        self.assertIn(self.other, menus.with_context(
+            **{'ir.ui.menu.full_list': True}).search([]))
+        for view, field in (('menu.visibility.rule', 'menu_ids'), ('res.users', 'hidden_menu_ids')):
+            arch = self.env[view].with_user(self.manager).get_view(
+                self.env.ref('base.view_users_form').id if view == 'res.users' else None,
+                'form')['arch']
+            node = etree.fromstring(arch).find(f".//field[@name='{field}']")
+            self.assertIn('ir.ui.menu.full_list', node.get('context'))
+
+    def test_administrator_flag(self):
+        self.assertTrue(self.admin.sees_all_menus)
+        self.assertFalse(self.manager.sees_all_menus)
 
     def test_archive_and_delete_rule(self):
         rule = self._rule(self.other, user_ids=self.member_user.ids)

@@ -9,12 +9,13 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Hidden Menus" name="hidden_menus"
                       groups="base.group_erp_manager"
-                      invisible="share or role == 'group_system'">
+                      invisible="share or sees_all_menus">
+                    <field name="sees_all_menus" invisible="1"/>
                     <button name="%(hidden_menu_copy_action)d" type="action"
                             string="Copy to other users" class="btn-secondary mb-2"
                             context="{'default_source_user_id': id}"
                             invisible="not hidden_menu_ids"/>
-                    <field name="hidden_menu_ids">
+                    <field name="hidden_menu_ids" context="{'ir.ui.menu.full_list': True}">
                         <list create="0">
                             <field name="complete_name" string="Menu"/>
                         </list>

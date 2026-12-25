@@ -10,4 +10,6 @@ class ContactRegion(models.Model):
     name = fields.Char(string='Region', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
-    _name_unique = models.Constraint('unique(name)', 'Region already exists.')
+    _sql_constraints = [
+        ('name_unique', 'unique(name)', 'Region already exists.'),
+    ]
