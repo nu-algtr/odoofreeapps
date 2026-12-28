@@ -29,9 +29,13 @@ class MailActivity(models.Model):
             if deadline and deadline > today:
                 model = self._get_workday_model_name(vals)
                 calculated = vals.get('automated') and model in workday_models
-                if from_server_action or calculated:
+                # The delay of a plan step is already adjusted by its template.
+                step = self.env['mail.activity.plan.template'].browse(vals.get('activity_template_id'))
+                if (from_server_action and not step.delay_count) or calculated:
                     company = self._get_workday_company(model, vals.get('res_id'))
-                    user = self.env['res.users'].browse(vals.get('user_id')) or self.env.user
+                    user = self.env['res.users'].browse(vals.get('user_id'))
+                    if not user and not vals.get('role_id'):
+                        user = self.env.user
                     backward = not from_server_action and workday_models[model]
                     vals = dict(vals, date_deadline=company._get_activity_workday(
                         deadline, backward=backward, user=user))
@@ -42,16 +46,15 @@ class MailActivity(models.Model):
         activities = super(MailActivity, self.with_context(workday_server_action=False)).create(new_vals_list)
         return activities.with_env(self.env)
 
-    @api.onchange('activity_type_id')
-    def _onchange_activity_type_id(self):
-        # Also called by Odoo to prepare the next activity of a chain.
-        if not self.activity_type_id:
-            return super()._onchange_activity_type_id()
-        company = self._get_workday_company(self.res_model, self.res_id)
-        return super(MailActivity, self.with_context(
-            workday_company_id=company.id,
-            workday_user_id=False,
-        ))._onchange_activity_type_id()
+    @api.depends('activity_type_id')
+    def _compute_date_deadline(self):
+        for activity in self:
+            company = activity._get_workday_company(activity.res_model, activity.res_id)
+            super(MailActivity, activity.with_context(
+                workday_company_id=company.id,
+                workday_user_id=activity.user_id.id,
+                workday_role_id=activity.role_id.id,
+            ))._compute_date_deadline()
 
     @api.model
     def _get_workday_model_name(self, vals):

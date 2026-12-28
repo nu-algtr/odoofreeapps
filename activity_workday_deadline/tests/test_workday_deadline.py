@@ -25,6 +25,7 @@ class TestWorkdayDeadline(TransactionCase):
         cls.company = cls.company.with_env(cls.env)
         cls.other_company = cls.other_company.with_env(cls.env)
         for company in cls.company + cls.other_company:
+            company.tz = 'UTC'
             company.resource_calendar_id = cls._create_calendar(company)
         cls.partner = cls.env['res.partner'].create({'name': 'Customer', 'company_id': cls.company.id})
         cls.other_partner = cls.env['res.partner'].create({
@@ -37,9 +38,9 @@ class TestWorkdayDeadline(TransactionCase):
     @classmethod
     def _create_calendar(cls, company, days=range(5), **values):
         return cls.env['resource.calendar'].create({
-            'name': 'Hours', 'company_id': company.id, 'tz': 'UTC',
+            'name': 'Hours', 'company_id': company.id,
             'attendance_ids': [(5,)] + [(0, 0, {
-                'name': str(day), 'dayofweek': str(day), 'hour_from': 8, 'hour_to': 12, 'day_period': 'morning',
+                'dayofweek': str(day), 'hour_from': 8, 'hour_to': 12,
             }) for day in days],
             **values,
         })
@@ -109,13 +110,13 @@ class TestWorkdayDeadline(TransactionCase):
     def test_far_time_zones(self):
         """ A morning-only day is still found when it falls outside the UTC day. """
         for tz in ('Pacific/Auckland', 'Pacific/Honolulu'):
-            self.company.resource_calendar_id.tz = tz
+            self.company.tz = tz
             self.assertEqual(self._type(3)._get_date_deadline(), MON, tz)
             self.assertEqual(self.company._get_activity_workday(date(2027, 1, 17), backward=True), date(2027, 1, 15), tz)
 
     @FRIDAY
     def test_training_is_not_a_day_off(self):
-        self._day_off(MON, time_type='other')
+        self._day_off(MON, count_as='working_time')
         self.assertEqual(self._type(1)._get_date_deadline(), MON)
 
     # ------------------------------------------------------------- companies
@@ -135,18 +136,30 @@ class TestWorkdayDeadline(TransactionCase):
             wizard = self._wizard(partner)
             wizard.activity_type_id = activity_type
             self.assertEqual(wizard.date_deadline, expected)
-        self._run(self._server_action(1), self.partner + self.other_partner)
+        # Odoo refuses to schedule on documents of several companies at once
+        for partner in self.partner + self.other_partner:
+            self._run(self._server_action(1), partner)
         self.assertEqual(self.partner.activity_ids.date_deadline, MON)
         self.assertEqual(self.other_partner.activity_ids.date_deadline, TUE)
 
     @FRIDAY
-    def test_chained_activity(self):
+    def test_suggested_next_activity(self):
         self._day_off(MON, self.other_company)
-        first = self._type(0, chaining_type='trigger', triggered_next_type_id=self._type(1).id)
+        first = self._type(0, suggested_next_type_id=self._type(1).id)
         for partner, expected in ((self.partner, MON), (self.other_partner, TUE)):
             activity = partner.activity_schedule(activity_type_id=first.id, date_deadline=FRI)
-            _messages, following = activity._action_done()
-            self.assertEqual(following.date_deadline, expected)
+            action = activity.action_feedback_schedule_next()
+            wizard = Form(self.env[action['res_model']].with_context(action['context']))
+            self.assertEqual(wizard.date_deadline, expected)
+
+    @FRIDAY
+    def test_activity_created_without_date(self):
+        self._day_off(MON, self.other_company)
+        for partner, expected in ((self.partner, MON), (self.other_partner, TUE)):
+            activity = self.env['mail.activity'].create({
+                'activity_type_id': self._type(1).id, 'res_id': partner.id,
+                'res_model_id': self.env['ir.model']._get_id('res.partner')})
+            self.assertEqual(activity.date_deadline, expected)
 
     # ------------------------------------------------------------- dates chosen by people
 
@@ -205,16 +218,33 @@ class TestWorkdayDeadline(TransactionCase):
         self.assertEqual(activity.date_deadline, MON)
         self.assertFalse(activity.env.context.get('workday_server_action'))
 
+    @FRIDAY
+    def test_server_action_plan(self):
+        """ The date of the plan is calculated too, so all its steps are moved. """
+        action = self._server_action(2)
+        action.write({
+            'activity_type_id': False, 'activity_plan_id': self._plan(before_plan_date=1, after_plan_date=0).id})
+        self._run(action, self.partner)
+        due = {activity.summary: activity.date_deadline for activity in self.partner.activity_ids}
+        # Sunday: the day before is Saturday, moved back to Friday
+        self.assertEqual(due, {'before_plan_date': FRI, 'after_plan_date': MON})
+
     # ------------------------------------------------------------- flexible hours
 
     @FRIDAY
     def test_flexible_hours(self):
-        self.company.resource_calendar_id = self._create_calendar(self.company, days=(), flexible_hours=True)
+        self.company.resource_calendar_id = self._create_calendar(self.company, days=(), calendar_type='undefined')
         self.assertEqual(self._type(1)._get_date_deadline(), MON)
         self._day_off(MON)
         self.assertEqual(self._type(1)._get_date_deadline(), TUE)
         self.company.activity_workday_weekend = 'fri_sat'
         self.assertEqual(self._type(1)._get_date_deadline(), SUN)
+
+    @FRIDAY
+    def test_flexible_hours_holiday_until_midnight(self):
+        self.company.resource_calendar_id = self._create_calendar(self.company, days=(), calendar_type='undefined')
+        self._day_off(MON, date_to=datetime.combine(TUE, time.min))
+        self.assertEqual(self.company._get_activity_workday(MON), TUE)
 
     # ------------------------------------------------------------- assigned employee
 
@@ -247,6 +277,17 @@ class TestWorkdayDeadline(TransactionCase):
         self.assertEqual(wizard.date_deadline, TUE)
 
     @FRIDAY
+    def test_role_follows_company_hours(self):
+        """ Nobody is in charge yet: the hours of the current user don't matter. """
+        self._worker_resource(self._create_calendar(self.company, days=(1, 2, 3)))
+        role = self.env['res.role'].create({'name': 'Support', 'user_ids': [(6, 0, self.user.ids)]})
+        activity_type = self._type(1).with_user(self.user).with_context(allowed_company_ids=self.company.ids)
+        self.assertEqual(activity_type._get_date_deadline(), TUE)
+        self.assertEqual(activity_type.with_context(workday_role_id=role.id)._get_date_deadline(), MON)
+        activity_type.sudo().default_role_id = role
+        self.assertEqual(activity_type._get_date_deadline(), MON)
+
+    @FRIDAY
     def test_plain_user(self):
         """ No special access is needed to get the deadline. """
         self._worker_resource(self._create_calendar(self.company, days=(1, 2, 3)))
@@ -265,14 +306,16 @@ class TestWorkdayDeadline(TransactionCase):
             'name': 'Worker', 'user_id': self.user.id, 'company_id': self.company.id,
             'resource_calendar_id': self.company.resource_calendar_id.id,
             'leave_manager_id': self.env.user.id})
-        leave_type = self.env['hr.leave.type'].create({
-            'name': 'Unpaid', 'requires_allocation': False, 'leave_validation_type': 'manager',
-            'company_id': self.company.id})
+        leave_type = self.env['hr.work.entry.type'].create({
+            'name': 'Unpaid', 'code': 'WORKDAY', 'requires_allocation': False, 'leave_validation_type': 'manager',
+            'request_unit': 'day', 'unit_of_measure': 'day'})
         # Monday 18: one day before is Sunday 17, so the approval is due on Friday 15
-        leave = self.env['hr.leave'].create({
-            'name': 'Trip', 'employee_id': employee.id, 'holiday_status_id': leave_type.id,
+        # asked by the employee: Odoo approves at once the requests made by the approver
+        leave = self.env['hr.leave'].with_user(self.user).with_context(
+            allowed_company_ids=self.company.ids).create({
+            'name': 'Trip', 'employee_id': employee.id, 'work_entry_type_id': leave_type.id,
             'request_date_from': date(2027, 1, 18), 'request_date_to': date(2027, 1, 18)})
-        self.assertEqual(set(leave.activity_ids.mapped('date_deadline')), {date(2027, 1, 15)})
+        self.assertEqual(set(leave.sudo().activity_ids.mapped('date_deadline')), {date(2027, 1, 15)})
 
     @FRIDAY
     def test_document_request(self):

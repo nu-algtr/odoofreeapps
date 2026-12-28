@@ -1,6 +1,5 @@
 from datetime import datetime, time, timedelta
-
-from pytz import utc
+from zoneinfo import ZoneInfo
 
 from odoo import fields, models
 
@@ -81,19 +80,23 @@ class ResCompany(models.Model):
 
     def _get_workdays(self, calendar, resource, first, last):
         """ Set of the dates between ``first`` and ``last`` with some work time. """
-        # One more day on each side: the period is in UTC, working hours are not.
-        start = datetime.combine(first - timedelta(days=1), time.min, tzinfo=utc)
-        end = datetime.combine(last + timedelta(days=1), time.max, tzinfo=utc)
+        tz = ZoneInfo(resource.tz or self._get_company_tz())
+        start = datetime.combine(first, time.min, tzinfo=tz)
+        end = datetime.combine(last, time.max, tzinfo=tz)
+        resources_per_tz = {tz: resource}
         # We run as superuser, so holidays of other companies must be left out here.
-        domain = [('company_id', 'in', [self.id, False]), ('time_type', '=', 'leave')]
-        if not calendar.flexible_hours:
-            work = calendar._work_intervals_batch(start, end, resources=resource, domain=domain)[resource.id]
+        domain = [('company_id', 'in', [self.id, False]), ('count_as', '=', 'absence')]
+        if not calendar._is_flexible():
+            work = calendar._work_intervals_batch(
+                start, end, resources_per_tz=resources_per_tz, domain=domain)[resource.id]
             return {interval[0].date() for interval in work}
 
         days_off = set()
         for leave_start, leave_end, _leave in calendar._leave_intervals_batch(
-                start, end, resources=resource, domain=domain)[resource.id]:
-            length = (leave_end.date() - leave_start.date()).days
+                start, end, resources_per_tz=resources_per_tz, domain=domain)[resource.id]:
+            # A holiday that ends at midnight does not touch the next day.
+            last_day = (leave_end - timedelta(microseconds=1)).date()
+            length = (last_day - leave_start.date()).days
             days_off.update(leave_start.date() + timedelta(days=i) for i in range(length + 1))
         weekend = WEEKENDS[self.activity_workday_weekend]
         period = (first + timedelta(days=i) for i in range((last - first).days + 1))

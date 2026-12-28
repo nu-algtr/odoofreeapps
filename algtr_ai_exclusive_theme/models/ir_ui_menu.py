@@ -8,7 +8,7 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 
@@ -74,6 +74,7 @@ class IrUiMenu(models.Model):
                     'action_id': action_id,
                     'action_model': action_model,
                     'icon_class': icon_data.get('icon_class', 'fa fa-th'),
+                    'icon_name': icon_data.get('icon_name', 'apps'),
                     'icon_color': icon_data.get('icon_color', '#FFFFFF'),
                     'background_color': icon_data.get('background_color', '#875A7B'),
                 }
@@ -124,6 +125,9 @@ class IrUiMenu(models.Model):
         """
         result = {
             'icon_class': 'fa fa-th',
+            # Odoo 20 dropped Font Awesome: icons are Material Symbols
+            # ligatures rendered as <i class="oi" data-icon="..."/>.
+            'icon_name': 'apps',
             'icon_color': '#FFFFFF',
             'background_color': '#875A7B',
         }
@@ -137,28 +141,31 @@ class IrUiMenu(models.Model):
         # Parse web_icon field
         web_icon = menu.get('web_icon', '')
         if web_icon:
-            # Parse web_icon format: "module,path" or "fa fa-icon,#bgcolor" or "fa fa-icon,#bgcolor,#color"
             parts = [p.strip() for p in web_icon.split(',')]
+            first_part = parts[0]
 
-            if len(parts) >= 1:
-                first_part = parts[0].strip()
-
-                if first_part.startswith('fa '):
-                    # FontAwesome icon: "fa fa-icon" or "fa fa-icon,#bgcolor" or "fa fa-icon,#bgcolor,#color"
-                    result['icon_class'] = first_part
-
-                    # Parse colors if provided
-                    if len(parts) >= 2 and parts[1].strip().startswith('#'):
-                        result['background_color'] = parts[1].strip()
-                    if len(parts) >= 3 and parts[2].strip().startswith('#'):
-                        result['icon_color'] = parts[2].strip()
-                else:
-                    # Module icon path: "module_name,path/to/icon.png"
-                    # Construct the URL to the module's static file
-                    module_name = first_part
-                    icon_path = parts[1].strip() if len(parts) >= 2 else 'static/description/icon.png'
-                    # Format: /module_name/path/to/icon.png (Odoo standard static file serving)
-                    result['module_icon_url'] = f"/{module_name}/{icon_path}"
+            if first_part.startswith('fa '):
+                # Legacy FontAwesome icon: "fa fa-icon[,#bgcolor[,#color]]".
+                # The class no longer renders in Odoo 20: keep the colours and
+                # fall back to the generic apps glyph.
+                result['icon_class'] = first_part
+                if len(parts) >= 2 and parts[1].startswith('#'):
+                    result['background_color'] = parts[1]
+                if len(parts) >= 3 and parts[2].startswith('#'):
+                    result['icon_color'] = parts[2]
+            elif len(parts) >= 2 and parts[1].startswith('#'):
+                # Odoo 20 icon menu: "icon_name,#color,#bgcolor" (same order
+                # as the core NavBar's webIconClass/webIconColor/webIconBg).
+                result['icon_name'] = first_part.split()[-1]
+                result['icon_class'] = first_part
+                result['icon_color'] = parts[1]
+                if len(parts) >= 3 and parts[2].startswith('#'):
+                    result['background_color'] = parts[2]
+            else:
+                # Module icon path: "module_name,path/to/icon.png"
+                module_name = first_part
+                icon_path = parts[1] if len(parts) >= 2 else 'static/description/icon.png'
+                result['module_icon_url'] = f"/{module_name}/{icon_path}"
 
         return result
 
@@ -166,7 +173,7 @@ class IrUiMenu(models.Model):
     def get_searchable_menus(self, debug=False):
         """Return all menu items the current user can access, with breadcrumb paths.
         Used by the home screen search feature.
-        Odoo 19 load_menus format: action_model + action_id (not combined 'action' string).
+        Odoo 19/20 load_menus format: action_model + action_id (not combined 'action' string).
         When debug mode is active, includes technical menus visible only in debug.
         """
         try:
@@ -208,6 +215,7 @@ class IrUiMenu(models.Model):
                     # ``root_app_id``.
                     'module_icon_url': icon_data.get('module_icon_url', False),
                     'icon_class': icon_data.get('icon_class', 'fa fa-th'),
+                    'icon_name': icon_data.get('icon_name', 'apps'),
                     'background_color': icon_data.get('background_color', '#875A7B'),
                 })
             for child_id in menu.get('children', []):

@@ -8,7 +8,7 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 
@@ -166,14 +166,14 @@ class HomeScreenController(http.Controller):
         # mode's own default ground (daylight / slate) shows instead.
         scheme = request.httprequest.cookies.get('color_scheme')
         if scheme == 'dark':
-            attachment_id = params.get_param(BACKGROUND_DARK_PARAM, False)
+            attachment_id = params.get_int(BACKGROUND_DARK_PARAM, False)
         else:
-            attachment_id = params.get_param(BACKGROUND_PARAM, False)
+            attachment_id = params.get_int(BACKGROUND_PARAM, False)
         if not attachment_id:
             return False, False
 
-        attachment = request.env['ir.attachment'].sudo().browse(int(attachment_id))
-        if not attachment.exists() or not attachment.datas:
+        attachment = request.env['ir.attachment'].sudo().browse(attachment_id)
+        if not attachment.exists() or not attachment.raw:
             return False, False
 
         if not attachment.public:

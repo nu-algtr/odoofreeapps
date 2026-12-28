@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState, useRef, useExternalListener } from "@odoo/owl";
+import { Component, proxy, signal, useListener, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { _t } from "@web/core/l10n/translation";
@@ -19,13 +19,14 @@ const PRESETS = [
  */
 export class HtColorField extends Component {
     static template = "exclusive_theme.HtColorField";
-    static props = { ...standardFieldProps };
+    props = useProps({ ...standardFieldProps });
+    root = signal.ref();
 
     setup() {
-        this.state = useState({ open: false });
-        this.root = useRef("root");
-        useExternalListener(window, "mousedown", (ev) => {
-            if (this.state.open && this.root.el && !this.root.el.contains(ev.target)) {
+        this.state = proxy({ open: false });
+        useListener(window, "mousedown", (ev) => {
+            const el = this.root();
+            if (this.state.open && el && !el.contains(ev.target)) {
                 this.state.open = false;
             }
         });
@@ -79,6 +80,11 @@ export const htColorField = {
     component: HtColorField,
     displayName: _t("Color"),
     supportedTypes: ["char"],
+    extractProps(_, dynamicInfo) {
+        return {
+            readonly: dynamicInfo.readonly,
+        };
+    },
 };
 
 registry.category("fields").add("ht_color", htColorField);

@@ -11,7 +11,7 @@
 // 1) Ground: Enterprise paints a light lilac-gray with soft diagonal
 //    washes behind the whole home (our own gradients, same spirit as its
 //    background artwork).
-$theme_home_ground: #e7e9ed url("/ai_exclusive_theme/static/wallpapers/bg_daylight.png") !default;
+$theme_home_ground: #e7e9ed url("/algtr_ai_exclusive_theme/static/wallpapers/bg_daylight.png") !default;
 // Tile behind the app icons: white in light, translucent dark surface in
 // dark (per-mode values live in colors_light/colors_dark; these are the
 // fallbacks for customized palette copies that predate the variables).
@@ -39,6 +39,25 @@ body.o_home_menu_background {
         background: transparent;
         border-bottom-color: transparent;
     }
+}
+
+// The navbar has no ground of its own here: its text follows the wallpaper
+// (classes set by home_screen.js), not the colour scheme.
+@mixin ht-navbar-entries($color, $hover-bg) {
+    --NavBar-entry-color: #{$color};
+    --NavBar-entry-color--hover: #{$color};
+    --NavBar-entry-color--active: #{$color};
+    --NavBar-entry-backgroundColor--hover: #{$hover-bg};
+    --NavBar-entry-backgroundColor--focus: #{$hover-bg};
+    --NavBar-entry-backgroundColor--active: #{$hover-bg};
+}
+
+body.o_home_menu_background.o_ht_navbar_on_dark .o_main_navbar {
+    @include ht-navbar-entries(#ffffff, rgba(#ffffff, 0.15));
+}
+
+body.o_home_menu_background.o_ht_navbar_on_light .o_main_navbar {
+    @include ht-navbar-entries(#161a21, rgba(#161a21, 0.08));
 }
 
 // The home root paints nothing: the body owns the ground.

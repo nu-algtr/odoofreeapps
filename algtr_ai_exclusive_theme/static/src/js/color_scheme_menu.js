@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { cookie } from "@web/core/browser/cookie";
 import { user } from "@web/core/user";
@@ -10,19 +10,17 @@ import { session } from "@web/session";
 
 export class ColorSchemeSelector extends Component {
     static template = "exclusive_theme.ColorSchemeSelector";
-    static props = {};
-
     setup() {
-        this.state = useState({
+        this.state = proxy({
             current: user.settings.color_scheme || "light",
         });
     }
 
     get options() {
         return [
-            { value: "light", label: _t("Light"), icon: "fa-sun-o" },
-            { value: "dark", label: _t("Dark"), icon: "fa-moon-o" },
-            { value: "auto", label: _t("System"), icon: "fa-desktop" },
+            { value: "light", label: _t("Light"), icon: "light_mode" },
+            { value: "dark", label: _t("Dark"), icon: "dark_mode" },
+            { value: "auto", label: _t("System"), icon: "desktop_windows" },
         ];
     }
 

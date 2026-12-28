@@ -3,17 +3,17 @@
 
     <t t-name="exclusive_theme.ColorSchemeSelector">
         <div class="d-flex align-items-center justify-content-between px-3 py-2 w-100 o_color_scheme_selector">
-            <span class="me-3 small"><i class="fa fa-adjust me-1" title="Theme"/>Theme</span>
+            <span class="me-3 small"><i class="oi me-1" data-icon="contrast" title="Theme"/>Theme</span>
             <div class="btn-group btn-group-sm" role="group" aria-label="Color scheme">
-                <t t-foreach="options" t-as="opt" t-key="opt.value">
+                <t t-foreach="this.options" t-as="opt" t-key="opt.value">
                     <button
                         type="button"
-                        t-att-class="'btn btn-sm ' + (state.current === opt.value ? 'btn-primary' : 'btn-outline-secondary')"
+                        t-att-class="'btn btn-sm ' + (this.state.current === opt.value ? 'btn-primary' : 'btn-outline-secondary')"
                         t-on-click="(ev) => this.selectScheme(ev, opt.value)"
                         t-att-title="opt.label"
-                        t-att-aria-pressed="state.current === opt.value ? 'true' : 'false'"
+                        t-att-aria-pressed="this.state.current === opt.value ? 'true' : 'false'"
                     >
-                        <i t-att-class="'fa ' + opt.icon" t-att-title="opt.label"/>
+                        <i class="oi" t-att-data-icon="opt.icon" t-att-title="opt.label"/>
                     </button>
                 </t>
             </div>

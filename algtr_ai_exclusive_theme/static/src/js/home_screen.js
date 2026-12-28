@@ -1,9 +1,18 @@
 /** @odoo-module **/
 
-import { Component, useState, useRef, onWillStart, onMounted, onPatched, onWillUnmount } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onPatched,
+    onWillStart,
+    onWillUnmount,
+    proxy,
+    signal,
+    useProps,
+} from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { browser } from "@web/core/browser/browser";
 import { rpc } from "@web/core/network/rpc";
 import { _t } from "@web/core/l10n/translation";
@@ -28,18 +37,18 @@ function foldText(str) {
 }
 
 export class HomeScreenDashboard extends Component {
-    static template = "HomeTheme.Dashboard";
-    static props = { ...standardActionServiceProps };
+    static template = "ExclusiveTheme.Dashboard";
+    props = useProps({ ...standardActionServiceProps });
+    rootRef = signal.ref();
+    searchInputRef = signal.ref();
 
     setup() {
         this.action = useService("action");
         this.menu = useService("menu");
         this.homeMenu = useService("home_menu");
         this.command = useService("command");
-        this.rootRef = useRef("root");
-        this.searchInputRef = useRef("searchInput");
 
-        this.state = useState({
+        this.state = proxy({
             apps: [],
             userName: '',
             companyName: '',
@@ -104,6 +113,7 @@ export class HomeScreenDashboard extends Component {
 
         onWillUnmount(() => {
             document.body.style.removeProperty('--ht-wallpaper');
+            document.body.classList.remove('o_ht_navbar_on_dark', 'o_ht_navbar_on_light');
             this.homeMenu.hasHomeMenu = false;
             this.homeMenu.hasBackgroundAction = false;
             this.env.bus.trigger("HOME-MENU:TOGGLED");
@@ -160,7 +170,7 @@ export class HomeScreenDashboard extends Component {
         this.state.searchableMenus = data.searchable_menus || [];
         // A background refresh can land after mount: re-apply the wallpaper
         // and its contrast flag in that case.
-        if (this.rootRef.el) {
+        if (this.rootRef()) {
             this.applyStyles();
             this.analyzeBackgroundContrast();
         }
@@ -176,6 +186,7 @@ export class HomeScreenDashboard extends Component {
         if (query.length < 1) {
             this.state.searchResults = [];
             this.state.showSearchResults = false;
+            this.state.showNoResults = false;
             return;
         }
 
@@ -294,8 +305,8 @@ export class HomeScreenDashboard extends Component {
         this.state.showSearchResults = false;
         this.state.showNoResults = false;
         this.state.selectedResultIndex = -1;
-        if (this.searchInputRef.el) {
-            this.searchInputRef.el.value = '';
+        if (this.searchInputRef()) {
+            this.searchInputRef().value = '';
         }
     }
 
@@ -352,8 +363,8 @@ export class HomeScreenDashboard extends Component {
             // stop it so only one search opens.
             ev.preventDefault();
             ev.stopPropagation();
-            if (this.searchInputRef.el) {
-                this.searchInputRef.el.focus();
+            if (this.searchInputRef()) {
+                this.searchInputRef().focus();
             } else {
                 this._openMenuPalette();
             }
@@ -385,7 +396,7 @@ export class HomeScreenDashboard extends Component {
 
     /** Cards per row, measured from the live grid. */
     _kbColumns() {
-        const grid = this.rootRef.el && this.rootRef.el.querySelector('.o_home_apps_grid');
+        const grid = this.rootRef() && this.rootRef().querySelector('.o_home_apps_grid');
         const cards = grid ? grid.querySelectorAll('.o_home_app_card') : [];
         if (!cards.length) {
             return 6;
@@ -426,8 +437,8 @@ export class HomeScreenDashboard extends Component {
         if (isPrintable) {
             // Start typing anywhere on the home: the search box catches it,
             // or (clean home) the menu palette opens with what was typed.
-            if (ev.key !== ' ' && this.searchInputRef.el) {
-                this.searchInputRef.el.focus();
+            if (ev.key !== ' ' && this.searchInputRef()) {
+                this.searchInputRef().focus();
                 this.state.kbSelectedId = null;
             } else if (ev.key !== ' ' && ev.key !== '/') {
                 ev.preventDefault();
@@ -478,7 +489,7 @@ export class HomeScreenDashboard extends Component {
             }
         }
         this.state.kbSelectedId = apps[next].id;
-        const card = this.rootRef.el && this.rootRef.el.querySelector(
+        const card = this.rootRef() && this.rootRef().querySelector(
             `.o_home_app_card[data-app-id="${apps[next].id}"]`);
         if (card) {
             card.scrollIntoView({ block: 'nearest' });
@@ -511,13 +522,13 @@ export class HomeScreenDashboard extends Component {
                 ? `data:${this.state.backgroundMimetype || 'image/png'};base64,${this.state.backgroundImage}`
                 : "");
         if (!source) {
-            this.state.bgContrast = '';
+            this._setBgContrast('');
             return;
         }
         // Memoized: decoding + sampling the wallpaper is costly, and the
         // image only changes when the admin picks a new one.
         if (_bgContrast.key === source) {
-            this.state.bgContrast = _bgContrast.value;
+            this._setBgContrast(_bgContrast.value);
             return;
         }
 
@@ -538,18 +549,27 @@ export class HomeScreenDashboard extends Component {
                 total += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
             }
             const avg = total / (data.length / 4);     // 0 (black) .. 255 (white)
-            // Bind via state so OWL keeps the class across re-renders.
-            this.state.bgContrast = avg < 140 ? 'dark' : 'light';
             _bgContrast.key = source;
-            _bgContrast.value = this.state.bgContrast;
+            _bgContrast.value = avg < 140 ? 'dark' : 'light';
+            this._setBgContrast(_bgContrast.value);
         } catch {
             // Analysis failed (e.g. decode error) -> keep the theme defaults.
-            this.state.bgContrast = '';
+            this._setBgContrast('');
         }
     }
 
+    _setBgContrast(value) {
+        // Bind via state so OWL keeps the class across re-renders.
+        this.state.bgContrast = value;
+        // The navbar is outside this component but lies on the same wallpaper.
+        // The analysis may end after leaving the home: then leave it alone.
+        const mounted = Boolean(this.rootRef());
+        document.body.classList.toggle('o_ht_navbar_on_dark', mounted && value === 'dark');
+        document.body.classList.toggle('o_ht_navbar_on_light', mounted && value === 'light');
+    }
+
     initDragAndDrop() {
-        const container = this.rootRef.el;
+        const container = this.rootRef();
         if (!container) return;
 
         const grid = container.querySelector('.o_home_apps_grid');
@@ -660,7 +680,7 @@ export class HomeScreenDashboard extends Component {
     // Make app cards draggable (carrying their app id) even in grouped mode,
     // so they can be dropped onto the favorites island. Reordering is flat-only.
     initFavoriteDrag() {
-        const container = this.rootRef.el;
+        const container = this.rootRef();
         if (!container) return;
         container.querySelectorAll('.o_home_app_card').forEach((card) => {
             if (card.dataset.htFavDrag || card.dataset.htDrag) return;
@@ -750,7 +770,7 @@ export class HomeScreenDashboard extends Component {
 
     async saveAppOrder() {
         try {
-            const container = this.rootRef.el;
+            const container = this.rootRef();
             if (!container) return;
 
             const appCards = container.querySelectorAll('.o_home_app_card');
@@ -767,6 +787,9 @@ export class HomeScreenDashboard extends Component {
                 const appsById = new Map(this.state.apps.map((app) => [app.id, app]));
                 const newAppsOrder = appIds.map((id) => appsById.get(id)).filter(Boolean);
                 this.state.apps = newAppsOrder;
+                if (_homeCache.data) {
+                    _homeCache.data.apps = newAppsOrder;
+                }
             }
         } catch (error) {
             // Silent fail - order will be restored on next load

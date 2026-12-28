@@ -22,7 +22,7 @@
                                     <label for="activity_workday_calendar_id" class="col-lg-5 o_light_label"/>
                                     <field name="activity_workday_calendar_id"/>
                                 </div>
-                                <div class="row mt-1" invisible="not activity_workday_flexible and activity_workday_basis != 'employee'">
+                                <div class="row mt-1" invisible="activity_workday_calendar_type != 'undefined' and activity_workday_basis != 'employee'">
                                     <label for="activity_workday_weekend" class="col-lg-5 o_light_label"/>
                                     <field name="activity_workday_weekend"/>
                                 </div>
@@ -30,7 +30,7 @@
                                     This company has no working hours, so its deadlines are not moved.
                                 </div>
                                 <button name="action_activity_workday_holidays" type="object" class="btn-link mt-2 ps-0"
-                                        string="Public Holidays" icon="oi-arrow-right"/>
+                                        string="Public Holidays" icon="arrow_forward"/>
                             </div>
                         </setting>
                     </block>

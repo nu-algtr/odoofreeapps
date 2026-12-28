@@ -1,4 +1,4 @@
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 
 
 class IrUiMenu(models.Model):
@@ -12,7 +12,7 @@ class IrUiMenu(models.Model):
         string='Visibility Rules', groups='base.group_erp_manager')
 
     @api.model
-    @tools.ormcache('self.env.uid', 'debug')
+    @api.ormcache('self.env.uid', 'debug')
     def _visible_menu_ids(self, debug=False):
         # The standard result is cached per set of groups. Ours depends on the
         # user, hence the separate cache.

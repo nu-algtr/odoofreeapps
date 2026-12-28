@@ -18,7 +18,7 @@
                         </strong>
                         is awaiting your approval.
                     </p>
-                    <p t-if="object.vat">GSTIN: <t t-out="object.vat"/></p>
+                    <p t-if="object.vat">Tax ID: <t t-out="object.vat"/></p>
                     <p>Requested by <t t-out="user.name or ''"/>.</p>
                 </div>
             </field>

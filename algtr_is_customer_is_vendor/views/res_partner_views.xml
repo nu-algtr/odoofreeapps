@@ -37,7 +37,7 @@
                             invisible="not active or is_child or state == 'approved'"/>
                 </xpath>
 
-                <xpath expr="//div[hasclass('mb8')]//h1" position="after">
+                <xpath expr="//sheet//h1[field[@name='name']]" position="after">
                     <div class="d-flex flex-wrap gap-3">
                         <div invisible="not is_vendor">
                             <label for="vendor_code" string="Vendor Code:" class="fw-bold me-1"/>
@@ -59,7 +59,7 @@
 
                 <!-- Commercial data, right column -->
                 <xpath expr="//group/group/field[@name='category_id']" position="after">
-                    <field name="industry_id" invisible="not is_company"
+                    <field name="industry_id"
                            options="{'no_create': True, 'no_create_edit': True}"
                            readonly="state == 'approved'"/>
                     <field name="region_id"
@@ -69,12 +69,12 @@
                 </xpath>
 
                 <!-- Classification, under Company in the left column. -->
-                <xpath expr="//group/group/div[@colspan='2']" position="after">
+                <xpath expr="//group/group/div[@name='identifiers']" position="after">
                     <field name="is_child" invisible="1"/>
                     <field name="is_approved" invisible="1"/>
                     <field name="is_customer" readonly="state == 'approved'"/>
                     <field name="is_vendor" readonly="state == 'approved'"/>
-                    <field name="is_employee" invisible="company_type == 'company'"
+                    <field name="is_employee" invisible="is_company"
                            readonly="state == 'approved'"/>
                     <field name="type" invisible="is_company"
                            readonly="user_ids or state == 'approved'"/>
@@ -88,7 +88,9 @@
 
                 <!-- Industry now lives beside the tags -->
                 <xpath expr="//page[@name='sales_purchases']//field[@name='industry_id']"
-                       position="replace"/>
+                       position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
 
                 <!-- Purchase tab: Purchase Terms related fields -->
                 <xpath expr="//group[@name='purchase']" position="inside">
@@ -106,12 +108,12 @@
                 <!-- Contact / address sub-form -->
                 <xpath expr="//field[@name='child_ids']/form//group[@name='other_info']"
                        position="before">
-                    <group name="partner_extension_dates" invisible="type != 'contact'">
+                    <group name="partner_dates" invisible="type != 'contact'">
                         <field name="birth_date"/>
                         <field name="anniversary_date"/>
                         <field name="department_id"/>
                     </group>
-                    <group name="partner_extension_contact">
+                    <group name="partner_contact">
                         <field name="fax_no"/>
                         <field name="region_id"
                                options="{'no_create': True, 'no_create_edit': True}"/>
@@ -132,17 +134,9 @@
                 </xpath>
 
                 <!-- Locked once approved -->
-                <xpath expr="//div[hasclass('mb8')]//h1/field[@name='name'][1]"
-                       position="attributes">
+                <xpath expr="//sheet//h1/field[@name='name']" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </xpath>
-                <xpath expr="//div[hasclass('mb8')]//h1/field[@name='name'][2]"
-                       position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
-                </xpath>
-                <field name="company_type" position="attributes">
-                    <attribute name="readonly">state == 'approved'</attribute>
-                </field>
                 <field name="email" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
@@ -180,7 +174,7 @@
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
                 <field name="category_id" position="attributes">
-                    <attribute name="options">{'color_field': 'color', 'no_create': True}</attribute>
+                    <attribute name="options">{'color_field': 'color', 'on_tag_click': 'edit_color', 'no_create': True}</attribute>
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
                 <field name="child_ids" position="attributes">
@@ -189,9 +183,15 @@
                 <field name="ref" position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
                 </field>
-                <field name="company_registry" position="attributes">
+                <!-- the "+" button does not follow readonly -->
+                <xpath expr="//div[@id='vat_div']/field[@name='additional_identifiers']"
+                       position="attributes">
+                    <attribute name="invisible">state == 'approved'</attribute>
+                </xpath>
+                <xpath expr="//div[@name='identifiers']/field[@name='additional_identifiers']"
+                       position="attributes">
                     <attribute name="readonly">state == 'approved'</attribute>
-                </field>
+                </xpath>
                 <field name="user_id" position="attributes">
                     <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
                     <attribute name="readonly">state == 'approved'</attribute>
@@ -241,7 +241,7 @@
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_res_partner_filter"/>
             <field name="arch" type="xml">
-                <xpath expr="//filter[@name='type_company']" position="after">
+                <xpath expr="//filter[@name='filter_vat_set']" position="after">
                     <separator/>
                     <filter name="is_customer" string="Is Customer"
                             domain="[('is_customer', '=', True)]"/>
@@ -260,25 +260,14 @@
                     <filter name="to_approve" string="To Approve"
                             domain="[('state', '=', 'draft')]"/>
                 </xpath>
-                <xpath expr="//group[@name='group_by']" position="inside">
+                <xpath expr="//search/group" position="inside">
                     <filter name="group_by_is_approved" string="Approved Partner"
                             context="{'group_by': 'is_approved'}"/>
                 </xpath>
             </field>
         </record>
 
-        <!-- res.partner.bank / industry -->
-        <record id="view_partner_bank_form" model="ir.ui.view">
-            <field name="name">res.partner.bank.form.inherit.partner.extension</field>
-            <field name="model">res.partner.bank</field>
-            <field name="inherit_id" ref="base.view_partner_bank_form"/>
-            <field name="arch" type="xml">
-                <field name="acc_number" position="after">
-                    <field name="swift_code"/>
-                </field>
-            </field>
-        </record>
-
+        <!-- Industry -->
         <record id="res_partner_industry_view_form" model="ir.ui.view">
             <field name="name">res.partner.industry.form.inherit.partner.extension</field>
             <field name="model">res.partner.industry</field>

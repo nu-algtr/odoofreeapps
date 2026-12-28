@@ -1,13 +1,13 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* ai_exclusive_theme
+# 	* algtr_ai_exclusive_theme
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-14 02:24+0000\n"
-"PO-Revision-Date: 2026-07-14 02:24+0000\n"
+"POT-Creation-Date: 2026-11-21 14:16+0000\n"
+"PO-Revision-Date: 2026-11-21 14:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,141 +15,231 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
+#: model:ir.module.module,description:base.module_algtr_ai_exclusive_theme
+msgid ""
+"\n"
+"Executive Theme\n"
+"=================\n"
+"\n"
+"A modern, customizable home screen for Odoo 20 with theme color management and \n"
+"personalized app organization.\n"
+"\n"
+"Features\n"
+"--------\n"
+"\n"
+"**Custom Home Screen Dashboard**\n"
+"- Clean, responsive grid layout for all installed apps\n"
+"- Drag and drop to reorder apps (saved per user)\n"
+"- Custom background image support\n"
+"- Wallpaper gallery: thirteen bundled backgrounds, one click to apply\n"
+"- Smooth animations and transitions\n"
+"\n"
+"**Theme Color Customization**\n"
+"- Brand color (logo, links)\n"
+"- Primary color (buttons, selections)\n"
+"- Info, Success, Warning, Danger colors\n"
+"- Navbar background and text colors\n"
+"- Home app names text color\n"
+"\n"
+"**Full Backend Dark Mode**\n"
+"- Complete dark recompilation of the Odoo backend (not just the navbar)\n"
+"- Light / Dark / System switch, per user, right in the user menu\n"
+"- Fully customizable dark palette (brand, primary, semantic colours, navbar)\n"
+"\n"
+"**Smart Navigation**\n"
+"- Desktop: Arrow-based navigation between Home and apps\n"
+"- Mobile: Native sidebar toggle preserved\n"
+"- Seamless state management across page loads\n"
+"- Website: the editors' apps grid on the live site becomes a \"Go to Home\"\n"
+"  arrow back to the backend (when the Website app is installed)\n"
+"\n"
+"**Technical Highlights**\n"
+"- Built with OWL (Odoo Web Library) components\n"
+"- SCSS-based color theming with live preview\n"
+"- User-specific app ordering stored in database\n"
+"- Clean, documented codebase\n"
+"\n"
+"Configuration\n"
+"-------------\n"
+"Go to Settings → Executive Theme to customize:\n"
+"- Upload custom background image\n"
+"- Adjust all theme colors\n"
+"- Reset colors to defaults\n"
+"\n"
+"Want More?\n"
+"----------\n"
+"Six one-click theme presets with a live Theme Studio, sidebar\n"
+"navigation, a command palette and a per-user KPI dashboard are\n"
+"available in the **Executive Theme Pro** add-on.\n"
+"\n"
+"Compatibility\n"
+"-------------\n"
+"- Odoo 20.0 Community Edition\n"
+"- All standard Odoo modules\n"
+msgstr ""
+
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/color_field.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/color_field.xml:0
 msgid "#RRGGBB"
 msgstr "#RRGGBB"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#. odoo-python
+#: code:addons/algtr_ai_exclusive_theme/models/color_assets_editor.py:0
 msgid ""
-"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Accepted formats: JPG, "
-"PNG, SVG."
+"%(value)s is not a valid colour: use a hexadecimal code such as #714B67."
 msgstr ""
-"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Formatos aceitos: JPG, "
-"PNG, SVG."
+"%(value)s não é uma cor válida: use um código hexadecimal como #714B67."
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid ""
-"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Applied as the home-"
-"screen background. The page reloads."
+"<i class=\"oi me-1\" data-icon=\"info\" title=\"Info\"/>Accepted formats: "
+"JPG, PNG, SVG."
 msgstr ""
-"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>Aplicado como plano de "
-"fundo da tela inicial. A página é recarregada."
+"<i class=\"oi me-1\" data-icon=\"info\" title=\"Info\"/>Formatos aceitos: "
+"JPG, PNG, SVG."
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#. odoo-python
+#: code:addons/algtr_ai_exclusive_theme/models/color_assets_editor.py:0
+msgid "An empty value"
+msgstr "Um valor vazio"
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "App names"
 msgstr "Nomes dos apps"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__target
+msgid "Apply To"
+msgstr "Aplicar a"
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Aurora"
 msgstr "Aurora"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/navbar.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/navbar.xml:0
 msgid "Back to app"
 msgstr "Voltar ao app"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Backend Colors"
 msgstr "Cores do backend"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Background"
 msgstr "Plano de fundo"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Background Image"
 msgstr "Imagem de fundo"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Background image for the home dashboard"
 msgstr "Imagem de fundo para o painel inicial"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Brand"
 msgstr "Marca"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_brand_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_brand_dark
 msgid "Brand Dark Color"
 msgstr "Cor da marca (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_brand_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_brand_light
 msgid "Brand Light Color"
 msgstr "Cor da marca (claro)"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Buttons &amp; alerts"
 msgstr "Botões &amp; alertas"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
+msgid ""
+"Click a wallpaper to apply it to the selected mode. The page reloads right "
+"away."
+msgstr ""
+"Clique em um papel de parede para aplicá-lo ao modo selecionado. A página é "
+"recarregada na hora."
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
+msgid "Close"
+msgstr "Fechar"
+
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/color_field.js:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/color_field.js:0
 msgid "Color"
 msgstr "Cor"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_exclusive_theme_color_assets_editor
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_exclusive_theme_color_assets_editor
 msgid "Color Assets Editor"
 msgstr "Editor de recursos de cor"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__color_scheme
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_users_settings__color_scheme
 msgid "Color Scheme"
 msgstr "Esquema de cores"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
 msgid "Color scheme"
 msgstr "Esquema de cores"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_res_config_settings
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_res_config_settings
 msgid "Config Settings"
 msgstr "Configurações"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__create_uid
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__create_uid
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__create_uid
 msgid "Created by"
 msgstr "Criado por"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__create_date
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__create_date
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__create_date
 msgid "Created on"
 msgstr "Criado em"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "Ctrl+K"
 msgstr "Ctrl+K"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Customize the dark mode appearance"
 msgstr "Personalize a aparência do modo escuro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Customize the light mode appearance"
 msgstr "Personalize a aparência do modo claro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid ""
 "Customize the palette for light and dark mode, side by side. Colors are "
 "grouped by what they affect."
@@ -157,381 +247,441 @@ msgstr ""
 "Personalize a paleta para os modos claro e escuro, lado a lado. As cores são"
 " agrupadas pelo que afetam."
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Danger"
 msgstr "Perigo"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_danger_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_danger_dark
 msgid "Danger Dark Color"
 msgstr "Cor de perigo (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_danger_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_danger_light
 msgid "Danger Light Color"
 msgstr "Cor de perigo (claro)"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
-#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__dark
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__res_users_settings__color_scheme__dark
 msgid "Dark"
 msgstr "Escuro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
+msgid "Dark Background Image"
+msgstr "Imagem de fundo escura"
+
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__exclusive_theme_wallpaper_wizard__target__dark
+msgid "Dark mode"
+msgstr "Modo escuro"
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Dark mode colors"
 msgstr "Cores do modo escuro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Daylight"
 msgstr "Daylight"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__display_name
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_exclusive_theme_color_assets_editor__display_name
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_http__display_name
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_ui_menu__display_name
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__display_name
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_color_assets_editor__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_ir_http__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_users_settings__display_name
 msgid "Display Name"
 msgstr "Nome exibido"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.constraint,message:ai_exclusive_theme.constraint_home_app_sequence_user_menu_unique
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.constraint,message:algtr_ai_exclusive_theme.constraint_home_app_sequence_user_menu_unique
 msgid "Each app can only have one sequence per user!"
 msgstr "Cada app só pode ter uma sequência por usuário!"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "Esc"
 msgstr "Esc"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/color_field.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/color_field.xml:0
 msgid "Fine-tune"
 msgstr "Ajuste fino"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Forest"
 msgstr "Forest"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
+#: model:ir.module.module,summary:base.module_algtr_ai_exclusive_theme
+msgid ""
+"Odoo backend theme: modern home screen & app launcher with full dark "
+"mode + dark palette customization, custom colors, wallpaper, quick app "
+"search and drag-and-drop app ordering"
+msgstr ""
+"Tema gratuito para o backend do Odoo: tela inicial e lançador de apps "
+"modernos com modo escuro completo e paleta escura personalizável, cores "
+"próprias, papel de parede, busca rápida de apps e ordenação de apps por "
+"arrastar e soltar"
+
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/navbar.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/navbar.xml:0
 msgid "Go to Home"
 msgstr "Ir para o início"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/home_screen.js:0
 msgid "Good afternoon"
 msgstr "Boa tarde"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/home_screen.js:0
 msgid "Good evening"
 msgstr "Boa noite"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/home_screen.js:0
 msgid "Good morning"
 msgstr "Bom dia"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Graphite"
 msgstr "Graphite"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_ir_http
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_ir_http
 msgid "HTTP Routing"
 msgstr "Roteamento HTTP"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
-msgid "Hacienda"
-msgstr "Hacienda"
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
+msgid "Steel"
+msgstr "Aço"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/home_screen.js:0
-#: model:ir.actions.client,name:ai_exclusive_theme.action_home_screen
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/home_screen.js:0
+#: model:ir.actions.client,name:algtr_ai_exclusive_theme.action_home_screen
 msgid "Home"
 msgstr "Início"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_home_app_text_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_home_app_text_dark
 msgid "Home App Text Dark Color"
 msgstr "Cor do texto dos apps iniciais (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_home_app_text_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_home_app_text_light
 msgid "Home App Text Light Color"
 msgstr "Cor do texto dos apps iniciais (claro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__home_background_image
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__home_background_image
 msgid "Home Background Image"
 msgstr "Imagem de fundo"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_home_app_sequence
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__home_background_image_dark
+msgid "Home Background Image (Dark)"
+msgstr "Imagem de fundo (escuro)"
+
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_users_settings__ht_home_hero
+msgid "Home Greeting Block"
+msgstr "Bloco de saudação da tela inicial"
+
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_home_app_sequence
 msgid "Home Screen App Sequence"
 msgstr "Sequência de apps da tela inicial"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Home Screen Background"
 msgstr "Plano de fundo da tela inicial"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model:ir.module.module,shortdesc:base.module_algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Executive Theme"
 msgstr "Tema da tela inicial"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_users_settings__ht_home_tools
+msgid "Home Search & Tools"
+msgstr "Busca e ferramentas da tela inicial"
+
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_exclusive_theme_wallpaper_wizard
+msgid "Home Wallpaper Picker"
+msgstr "Seletor de papel de parede da tela inicial"
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Home screen"
 msgstr "Tela inicial"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Horizon"
 msgstr "Horizon"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__id
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_exclusive_theme_color_assets_editor__id
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_http__id
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_ir_ui_menu__id
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__id
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_users_settings__id
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_color_assets_editor__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_ir_http__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__id
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_users_settings__id
 msgid "ID"
 msgstr "ID"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "Icon size (small / medium / large)"
 msgstr "Tamanho dos ícones (pequeno / médio / grande)"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Info"
 msgstr "Informações"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_info_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_info_dark
 msgid "Info Dark Color"
 msgstr "Cor de informação (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_info_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_info_light
 msgid "Info Light Color"
 msgstr "Cor de informação (claro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__write_uid
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__write_uid
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Última atualização por"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__write_date
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__write_date
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_exclusive_theme_wallpaper_wizard__write_date
 msgid "Last Updated on"
 msgstr "Última atualização em"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
-#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__light
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__res_users_settings__color_scheme__light
 msgid "Light"
 msgstr "Claro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__exclusive_theme_wallpaper_wizard__target__light
+msgid "Light mode"
+msgstr "Modo claro"
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Light mode colors"
 msgstr "Cores do modo claro"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Linen"
 msgstr "Linen"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_ir_ui_menu
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_ir_ui_menu
 msgid "Menu"
 msgstr "Menu"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__menu_id
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__menu_id
 msgid "Menu/App"
 msgstr "Menu/App"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Midnight"
 msgstr "Midnight"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Navbar &amp; sidebar"
 msgstr "Navbar &amp; barra lateral"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_bg_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_navbar_bg_dark
 msgid "Navbar Background Dark Color"
 msgstr "Cor de fundo da navbar (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_bg_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_navbar_bg_light
 msgid "Navbar Background Light Color"
 msgstr "Cor de fundo da navbar (claro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_text_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_navbar_text_dark
 msgid "Navbar Text Dark Color"
 msgstr "Cor do texto da navbar (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_navbar_text_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_navbar_text_light
 msgid "Navbar Text Light Color"
 msgstr "Cor do texto da navbar (claro)"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "No results"
 msgstr "Sem resultados"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Ocean"
 msgstr "Ocean"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
+msgid "Open the Wallpaper Gallery"
+msgstr "Abrir a galeria de papéis de parede"
+
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/color_field.js:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/color_field.js:0
 msgid "Pick a colour"
 msgstr "Escolha uma cor"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Plum"
 msgstr "Plum"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Porcelain"
 msgstr "Porcelain"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Primary"
 msgstr "Primária"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_primary_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_primary_dark
 msgid "Primary Dark Color"
 msgstr "Cor primária (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_primary_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_primary_light
 msgid "Primary Light Color"
 msgstr "Cor primária (claro)"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Reset dark colors"
 msgstr "Redefinir cores escuras"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Reset light colors"
 msgstr "Redefinir cores claras"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__schedule
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__res_users_settings__color_scheme__schedule
 msgid "Scheduled"
 msgstr "Agendado"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "Search menus, reports, options..."
 msgstr "Pesquisar menus, relatórios, opções..."
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__sequence
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__sequence
 msgid "Sequence"
 msgstr "Sequência"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Slate"
 msgstr "Slate"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Success"
 msgstr "Sucesso"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_success_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_success_dark
 msgid "Success Dark Color"
 msgstr "Cor de sucesso (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_success_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_success_light
 msgid "Success Light Color"
 msgstr "Cor de sucesso (claro)"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Sunset"
 msgstr "Sunset"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
-#: model:ir.model.fields.selection,name:ai_exclusive_theme.selection__res_users_settings__color_scheme__auto
+#: code:addons/algtr_ai_exclusive_theme/static/src/js/color_scheme_menu.js:0
+#: model:ir.model.fields.selection,name:algtr_ai_exclusive_theme.selection__res_users_settings__color_scheme__auto
 msgid "System"
 msgstr "Sistema"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Text & icons"
 msgstr "Texto e ícones"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/color_scheme_menu.xml:0
 msgid "Theme"
 msgstr "Tema"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid ""
 "Thirteen bundled wallpapers — six colour-matched to the theme palettes, "
 "three signature backgrounds and four light business looks. One click "
 "applies."
-msgstr "Treze papéis de parede incluídos — seis combinando com as paletas do tema, três fundos exclusivos e quatro visuais claros de negócios. Aplica-se com um clique."
+msgstr ""
+"Treze papéis de parede incluídos — seis combinando com as paletas do tema, "
+"três fundos exclusivos e quatro visuais claros de negócios. Aplica-se com um"
+" clique."
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "Try a different search term"
 msgstr "Tente outro termo de pesquisa"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid ""
 "Upload a custom image for the home screen background. Recommended 1920×1080 "
 "or larger."
@@ -539,56 +689,76 @@ msgstr ""
 "Envie uma imagem personalizada para o fundo da tela inicial. Recomendado "
 "1920×1080 ou maior."
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_home_app_sequence__user_id
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_home_app_sequence__user_id
 msgid "User"
 msgstr "Usuário"
 
-#. module: ai_exclusive_theme
-#: model:ir.model,name:ai_exclusive_theme.model_res_users_settings
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model,name:algtr_ai_exclusive_theme.model_res_users_settings
 msgid "User Settings"
 msgstr "Configurações do usuário"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model:ir.actions.act_window,name:algtr_ai_exclusive_theme.action_home_wallpaper_wizard
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.view_home_wallpaper_wizard_form
 msgid "Wallpaper Gallery"
 msgstr "Galeria de papéis de parede"
 
-#. module: ai_exclusive_theme
-#: model_terms:ir.ui.view,arch_db:ai_exclusive_theme.res_config_settings_view_form
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
+msgid ""
+"Wallpaper for the home while dark mode is active. Empty keeps the default "
+"dark wallpaper."
+msgstr ""
+"Papel de parede da tela inicial enquanto o modo escuro está ativo. Vazio "
+"mantém o papel de parede escuro padrão."
+
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,help:algtr_ai_exclusive_theme.field_res_config_settings__home_background_image_dark
+msgid ""
+"Wallpaper shown on the home while the dark mode is active. Empty keeps the "
+"default dark wallpaper (slate)."
+msgstr ""
+"Papel de parede exibido na tela inicial enquanto o modo escuro está ativo. "
+"Vazio mantém o papel de parede escuro padrão (ardósia)."
+
+#. module: algtr_ai_exclusive_theme
+#: model_terms:ir.ui.view,arch_db:algtr_ai_exclusive_theme.res_config_settings_view_form
 msgid "Warning"
 msgstr "Aviso"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_warning_dark
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_warning_dark
 msgid "Warning Dark Color"
 msgstr "Cor de aviso (escuro)"
 
-#. module: ai_exclusive_theme
-#: model:ir.model.fields,field_description:ai_exclusive_theme.field_res_config_settings__color_warning_light
+#. module: algtr_ai_exclusive_theme
+#: model:ir.model.fields,field_description:algtr_ai_exclusive_theme.field_res_config_settings__color_warning_light
 msgid "Warning Light Color"
 msgstr "Cor de aviso (claro)"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "What would you like to do today?"
 msgstr "O que você gostaria de fazer hoje?"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "close"
 msgstr "fechar"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "navigate"
 msgstr "navegar"
 
-#. module: ai_exclusive_theme
+#. module: algtr_ai_exclusive_theme
 #. odoo-javascript
-#: code:addons/ai_exclusive_theme/static/src/xml/home_screen.xml:0
+#: code:addons/algtr_ai_exclusive_theme/static/src/xml/home_screen.xml:0
 msgid "open"
 msgstr "abrir"

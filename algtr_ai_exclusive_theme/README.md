@@ -1,6 +1,6 @@
 # Executive Theme
 
-A modern, customizable home screen module for Odoo 19 Community Edition.
+A modern, customizable home screen module for Odoo 20 Community Edition.
 
 ## Features
 
@@ -56,7 +56,7 @@ All colors are managed via SCSS and applied system-wide:
 
 ## Installation
 
-1. Copy the `ai_exclusive_theme` folder to your Odoo addons directory
+1. Copy the `algtr_ai_exclusive_theme` folder to your Odoo addons directory
 2. Update the apps list in Odoo
 3. Install "Executive Theme" from the Apps menu
 4. Refresh your browser
@@ -77,7 +77,7 @@ Navigate to **Settings → Executive Theme** to customize:
 
 ### File Structure
 ```
-ai_exclusive_theme/
+algtr_ai_exclusive_theme/
 ├── __init__.py                      # imports + uninstall hook (color cleanup)
 ├── __manifest__.py
 ├── README.md
@@ -93,7 +93,7 @@ ai_exclusive_theme/
 │   ├── res_config_settings.py       # Theme color & background settings
 │   └── res_users_settings.py        # Per-user color_scheme field
 ├── security/
-│   └── ir.model.access.csv
+│   └── ir.access.csv
 ├── static/
 │   ├── description/
 │   │   ├── icon.png
@@ -143,7 +143,7 @@ ai_exclusive_theme/
 
 ## Compatibility
 
-- Odoo 19.0 Community Edition only
+- Odoo 20.0 Community Edition only
 - Not compatible with Odoo Enterprise or Odoo.sh (Odoo.sh runs Enterprise)
 - All standard Odoo Community modules
 
@@ -155,10 +155,17 @@ OPL-1 (Odoo Proprietary License v1.0)
 
 ## Author
 
-**Hacienda Los Sauces**  
-Development Team
+**Alligator Infosoft**  
+sales@alligatorinfosoft.com
 
 ## Changelog
+
+### Version 20.0.1.5.1
+- Ported to Odoo 20: Owl 3 components, Material Symbols icons (Font Awesome
+  is no longer loaded in the backend), new `ir.access` security file,
+  attachment `raw` content and typed `ir.config_parameter` accessors.
+- The colour settings accept colour codes only.
+- The "Hacienda" wallpaper is now called "Steel".
 
 ### Version 19.0.1.5.0
 - Enterprise-style look (Bootstrap overrides for light and dark, reworked

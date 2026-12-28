@@ -4,6 +4,13 @@ import { patch } from "@web/core/utils/patch";
 import { NavBar } from "@web/webclient/navbar/navbar";
 
 patch(NavBar.prototype, {
+    /** Home menu service state (undefined if the service is unavailable). */
+    get htHomeMenu() {
+        return this.env.services.home_menu;
+    },
+    htToggleHome(show) {
+        return this.htHomeMenu?.toggle(show);
+    },
     get currentApp() {
         const hm = this.env.services.home_menu;
         if (hm?.hasHomeMenu) {

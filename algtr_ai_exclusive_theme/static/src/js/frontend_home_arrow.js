@@ -21,14 +21,9 @@ function toHomeArrow() {
     appsBtnEl.setAttribute("href", "/odoo");
     appsBtnEl.removeAttribute("data-bs-toggle");
     appsBtnEl.removeAttribute("data-bs-display");
-    // The icon is a Font Awesome class on the link itself
-    appsBtnEl.classList.remove("fa-th");
-    appsBtnEl.classList.add("fa-arrow-left");
+    appsBtnEl.querySelector("i[data-icon]")?.setAttribute("data-icon", "arrow_back");
     // Drop the now-unused apps dropdown
-    const appsMenuEl = document.querySelector(".o_frontend_to_backend_apps_menu");
-    if (appsMenuEl) {
-        appsMenuEl.remove();
-    }
+    document.querySelector(".o_frontend_to_backend_apps_menu")?.remove();
 }
 
 if (document.readyState === "loading") {

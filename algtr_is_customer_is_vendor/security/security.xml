@@ -2,10 +2,8 @@
 <odoo>
     <data>
 
-        <!-- Odoo 19 replaced res.groups.category_id (ir.module.category)
-             with privilege_id (res.groups.privilege). A group without a
-             privilege can only be granted from Settings > Technical >
-             Groups, so declare one: the group then shows up on the user
+        <!-- A group without a privilege can only be granted from
+             Settings > Technical > Groups. With one, it shows up on the user
              form like any other access right. -->
         <record id="res_groups_privilege_partner_approval" model="res.groups.privilege">
             <field name="name">Partner Approval</field>
@@ -20,13 +18,12 @@
     </data>
     <data noupdate="1">
 
-        <!-- Odoo 19 renamed res.users.groups_id to group_ids -->
         <record id="base.user_root" model="res.users">
-            <field name="group_ids" eval="[(4, ref('partner_extension.group_partner_set_to_draft'))]"/>
+            <field name="group_ids" eval="[(4, ref('algtr_is_customer_is_vendor.group_partner_set_to_draft'))]"/>
         </record>
 
         <record id="base.user_admin" model="res.users">
-            <field name="group_ids" eval="[(4, ref('partner_extension.group_partner_set_to_draft'))]"/>
+            <field name="group_ids" eval="[(4, ref('algtr_is_customer_is_vendor.group_partner_set_to_draft'))]"/>
         </record>
 
     </data>

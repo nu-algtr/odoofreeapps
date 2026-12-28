@@ -8,7 +8,7 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 
@@ -19,9 +19,23 @@ Manages theme colors and background image settings for light and dark modes.
 
 import base64
 
-from odoo import api, fields, models
+from odoo import fields, models
+from odoo.tools.binary import BinaryValue
 from odoo.tools.mimetypes import guess_mimetype
 from odoo.tools import file_path
+
+
+def _to_raw(value):
+    """Raw bytes of a binary value. Odoo 20 binary fields hold
+    ``BinaryValue`` objects (no more base64 strings); RPC still sends
+    base64 text."""
+    if not value:
+        return b''
+    if isinstance(value, BinaryValue):
+        return value.content
+    if isinstance(value, str):
+        return base64.b64decode(value)
+    return bytes(value)
 
 
 class ResConfigSettings(models.TransientModel):
@@ -49,7 +63,7 @@ class ResConfigSettings(models.TransientModel):
 
     @property
     def COLOR_ASSET_LIGHT_URL(self):
-        return '/ai_exclusive_theme/static/src/scss/colors_light.scss'
+        return '/algtr_ai_exclusive_theme/static/src/scss/colors_light.scss'
 
     @property
     def COLOR_BUNDLE_LIGHT_NAME(self):
@@ -57,7 +71,7 @@ class ResConfigSettings(models.TransientModel):
 
     @property
     def COLOR_ASSET_DARK_URL(self):
-        return '/ai_exclusive_theme/static/src/scss/colors_dark.scss'
+        return '/algtr_ai_exclusive_theme/static/src/scss/colors_dark.scss'
 
     @property
     def COLOR_BUNDLE_DARK_NAME(self):
@@ -106,16 +120,18 @@ class ResConfigSettings(models.TransientModel):
              'Empty keeps the default dark wallpaper (slate).',
     )
 
-    def _save_home_background(self, b64_data, param, name):
-        """Persist (or clear) one home wallpaper attachment behind ``param``."""
+    def _save_home_background(self, data, param, name):
+        """Persist (or clear) one home wallpaper attachment behind ``param``.
+
+        ``data`` is a ``BinaryValue``, base64 text or raw bytes."""
         ICP = self.env['ir.config_parameter'].sudo()
-        attachment_id = ICP.get_param(param, False)
-        if b64_data:
+        attachment_id = ICP.get_int(param, False)
+        raw = _to_raw(data)
+        if raw:
             vals = {
                 'name': name,
-                'datas': b64_data,
-                'mimetype': guess_mimetype(
-                    base64.b64decode(b64_data), 'image/png'),
+                'raw': raw,
+                'mimetype': guess_mimetype(raw, 'image/png'),
                 'res_model': 'res.config.settings',
                 'res_id': 0,
                 'type': 'binary',
@@ -123,17 +139,17 @@ class ResConfigSettings(models.TransientModel):
             }
             if attachment_id:
                 attachment = self.env['ir.attachment'].sudo().browse(
-                    int(attachment_id))
+                    attachment_id)
                 if attachment.exists():
                     attachment.write(vals)
                     return
             attachment = self.env['ir.attachment'].sudo().create(vals)
-            ICP.set_param(param, attachment.id)
+            ICP.set_int(param, attachment.id)
         elif attachment_id:
             attachment = self.env['ir.attachment'].sudo().browse(
-                int(attachment_id))
+                attachment_id)
             attachment.exists().unlink()
-            ICP.set_param(param, False)
+            ICP.set_int(param, False)
 
     # ----------------------------------------------------------
     # Light Mode Helpers
@@ -171,7 +187,9 @@ class ResConfigSettings(models.TransientModel):
         )
 
     def _reset_light_color_assets(self):
-        self.env['exclusive_theme.color_assets_editor'].reset_color_asset(
+        # sudo: a settings button (administrators, or the sections delegated
+        # by a hosting platform), the stylesheet assets need the rights
+        self.env['exclusive_theme.color_assets_editor'].sudo().reset_color_asset(
             self.COLOR_ASSET_LIGHT_URL,
             self.COLOR_BUNDLE_LIGHT_NAME,
         )
@@ -223,7 +241,9 @@ class ResConfigSettings(models.TransientModel):
         )
 
     def _reset_dark_color_assets(self):
-        self.env['exclusive_theme.color_assets_editor'].reset_color_asset(
+        # sudo: a settings button (administrators, or the sections delegated
+        # by a hosting platform), the stylesheet assets need the rights
+        self.env['exclusive_theme.color_assets_editor'].sudo().reset_color_asset(
             self.COLOR_ASSET_DARK_URL,
             self.COLOR_BUNDLE_DARK_NAME,
         )
@@ -245,20 +265,20 @@ class ResConfigSettings(models.TransientModel):
         res = self._set_dark_color_values(res)
 
         IrConfigParameter = self.env['ir.config_parameter'].sudo()
-        attachment_id = IrConfigParameter.get_param(
+        attachment_id = IrConfigParameter.get_int(
             'exclusive_theme.background_image_attachment_id', False
         )
         if attachment_id:
-            attachment = self.env['ir.attachment'].sudo().browse(int(attachment_id))
+            attachment = self.env['ir.attachment'].sudo().browse(attachment_id)
             if attachment.exists():
-                res['home_background_image'] = attachment.datas
+                res['home_background_image'] = attachment.raw
 
-        dark_id = IrConfigParameter.get_param(
+        dark_id = IrConfigParameter.get_int(
             'exclusive_theme.background_image_dark_attachment_id', False)
         if dark_id:
-            attachment = self.env['ir.attachment'].sudo().browse(int(dark_id))
+            attachment = self.env['ir.attachment'].sudo().browse(dark_id)
             if attachment.exists():
-                res['home_background_image_dark'] = attachment.datas
+                res['home_background_image_dark'] = attachment.raw
 
         return res
 
@@ -276,48 +296,11 @@ class ResConfigSettings(models.TransientModel):
             'exclusive_theme_background_image_dark',
         )
 
-        IrConfigParameter = self.env['ir.config_parameter'].sudo()
-
-        if self.home_background_image:
-            attachment_id = IrConfigParameter.get_param(
-                'exclusive_theme.background_image_attachment_id', False
-            )
-            attachment_vals = {
-                'name': 'exclusive_theme_background_image',
-                'datas': self.home_background_image,
-                'mimetype': guess_mimetype(
-                    base64.b64decode(self.home_background_image), 'image/png'
-                ),
-                'res_model': 'res.config.settings',
-                'res_id': 0,
-                'type': 'binary',
-                'public': True,
-            }
-            if attachment_id:
-                attachment = self.env['ir.attachment'].sudo().browse(int(attachment_id))
-                if attachment.exists():
-                    attachment.write(attachment_vals)
-                else:
-                    attachment = self.env['ir.attachment'].sudo().create(attachment_vals)
-                    IrConfigParameter.set_param(
-                        'exclusive_theme.background_image_attachment_id', attachment.id
-                    )
-            else:
-                attachment = self.env['ir.attachment'].sudo().create(attachment_vals)
-                IrConfigParameter.set_param(
-                    'exclusive_theme.background_image_attachment_id', attachment.id
-                )
-        else:
-            attachment_id = IrConfigParameter.get_param(
-                'exclusive_theme.background_image_attachment_id', False
-            )
-            if attachment_id:
-                attachment = self.env['ir.attachment'].sudo().browse(int(attachment_id))
-                if attachment.exists():
-                    attachment.unlink()
-                IrConfigParameter.set_param(
-                    'exclusive_theme.background_image_attachment_id', False
-                )
+        self._save_home_background(
+            self.home_background_image,
+            'exclusive_theme.background_image_attachment_id',
+            'exclusive_theme_background_image',
+        )
 
         return res
 
@@ -329,7 +312,7 @@ class ResConfigSettings(models.TransientModel):
 
     HOME_WALLPAPERS = (
         # Palette-matched (same keys as the Pro quick presets)
-        'hacienda', 'ocean', 'forest', 'sunset', 'plum', 'graphite',
+        'steel', 'ocean', 'forest', 'sunset', 'plum', 'graphite',
         # Standalone signature backgrounds
         'midnight', 'aurora', 'slate',
         # Light, business-friendly backgrounds
@@ -342,9 +325,9 @@ class ResConfigSettings(models.TransientModel):
         key = self.env.context.get('wallpaper')
         if key not in self.HOME_WALLPAPERS:
             return False
-        path = file_path('ai_exclusive_theme/static/wallpapers/bg_%s.png' % key)
+        path = file_path('algtr_ai_exclusive_theme/static/wallpapers/bg_%s.png' % key)
         with open(path, 'rb') as wallpaper_file:
-            data = base64.b64encode(wallpaper_file.read())
+            data = wallpaper_file.read()
 
         # The gallery serves BOTH modes: the click lands on whichever mode
         # the selector points at (presets force 'light' via context).
@@ -357,26 +340,9 @@ class ResConfigSettings(models.TransientModel):
             )
             return {'type': 'ir.actions.client', 'tag': 'reload'}
 
-        IrConfigParameter = self.env['ir.config_parameter'].sudo()
-        attachment_vals = {
-            'name': 'exclusive_theme_background_image',
-            'datas': data,
-            'mimetype': 'image/png',
-            'res_model': 'res.config.settings',
-            'res_id': 0,
-            'type': 'binary',
-            'public': True,
-        }
-        attachment_id = IrConfigParameter.get_param(
-            'exclusive_theme.background_image_attachment_id', False
+        self._save_home_background(
+            data,
+            'exclusive_theme.background_image_attachment_id',
+            'exclusive_theme_background_image',
         )
-        attachment = self.env['ir.attachment'].sudo().browse(int(attachment_id)) \
-            if attachment_id else self.env['ir.attachment'].sudo()
-        if attachment.exists():
-            attachment.write(attachment_vals)
-        else:
-            attachment = self.env['ir.attachment'].sudo().create(attachment_vals)
-            IrConfigParameter.set_param(
-                'exclusive_theme.background_image_attachment_id', attachment.id
-            )
         return {'type': 'ir.actions.client', 'tag': 'reload'}

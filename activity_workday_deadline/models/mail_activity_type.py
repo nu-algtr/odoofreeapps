@@ -12,8 +12,7 @@ class MailActivityType(models.Model):
             return deadline
         context = self.env.context
         company = self.env['res.company'].browse(context.get('workday_company_id')) or self.env.company
-        user = (
-            self.env['res.users'].browse(context.get('workday_user_id'))
-            or self.default_user_id or self.env.user
-        )
+        user = self.env['res.users'].browse(context.get('workday_user_id')) or self.default_user_id
+        if not user and not (context.get('workday_role_id') or self.default_role_id):
+            user = self.env.user
         return company._get_activity_workday(deadline, user=user)

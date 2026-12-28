@@ -1,13 +1,13 @@
 {
     'name': 'Is Customer Is Vendor',
-    'version': '19.0.1.0.2',
+    'version': '20.0.1.0.2',
     'category': 'Sales/Sales',
     'summary': (
         'Partner approval workflow for Odoo contacts: approve customers and vendors, '
         'auto customer/vendor codes, lock approved master data, extra contact fields.'
     ),
     'description': """
-Is Customer Is Vendor for Odoo 19
+Is Customer Is Vendor for Odoo 20
 =================================
 
 Review customers and vendors, number them and lock approved details.
@@ -23,10 +23,9 @@ Key features
 * Set to Draft for approvers or the "Allow Partner Set to Draft" access right
 * Is Customer / Is Vendor / Is Employee flags with unique codes
 * Customer and Vendor codes drawn automatically from configurable sequences
-* Partner / Contact ribbons, contact titles (re-added for Odoo 19), regions
+* Partner / Contact ribbons, contact titles (not in Odoo itself), regions
 * Extra fields: birth & anniversary date, department, fax, company revenue,
   total employees, purchase terms (freight, insurance, warranty, T&C, ...)
-* SWIFT code on bank accounts
 """,
     'author': 'Alligator Infosoft',
     'website': 'https://alligatorinfosoft.com/',
@@ -41,7 +40,7 @@ Key features
     ],
     'data': [
         'security/security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/ir_sequence_data.xml',
         'data/res_partner_title_data.xml',
         'data/mail_template_data.xml',

@@ -19,7 +19,7 @@ $theme_color_home_app_text: #B1B3BC;
 // ============================================================
 //  Dark mode base palette
 //
-//  Odoo 19 Community has no native dark backend (color_scheme()
+//  Odoo Community has no native dark backend (color_scheme()
 //  returns "light" and nothing inverts the core palette — that
 //  is an Enterprise feature). exclusive_theme provides it here.
 //
@@ -39,7 +39,7 @@ $theme_color_home_app_text: #B1B3BC;
 // ============================================================
 
 // Home ground: default DARK wallpaper (slate).
-$theme_home_ground: #080D19 url("/ai_exclusive_theme/static/wallpapers/bg_slate.png");
+$theme_home_ground: #080D19 url("/algtr_ai_exclusive_theme/static/wallpapers/bg_slate.png");
 // App icon tile on the home: translucent dark surface in dark mode, like
 // Enterprise (a subtle elevated square, never white).
 $theme_home_tile_bg: rgba(255, 255, 255, 0.06);

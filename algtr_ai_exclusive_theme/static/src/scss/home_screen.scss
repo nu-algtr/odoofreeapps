@@ -298,7 +298,11 @@
     top: calc(100% + 6px);
     left: 0;
     right: 0;
-    background: var(--ht-surface);
+    // Near-opaque frosted panel: the home toolbar and app cards must not
+    // show through the results.
+    background: var(--ht-surface-glass-strong, var(--ht-surface));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--ht-border);
     border-radius: 12px;
     box-shadow: var(--ht-shadow-results);

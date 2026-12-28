@@ -1,13 +1,13 @@
 {
     'name': 'Menu Visibility Rules',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Extra Tools',
     'summary': (
         'Hide menus by user or by group: reusable rules with exceptions, '
         'automatic sub-menus, per-user hidden menus and copy between users.'
     ),
     'description': """
-Menu Visibility Rules for Odoo 19
+Menu Visibility Rules for Odoo 20
 =================================
 
 Give each user a shorter menu.
@@ -33,7 +33,7 @@ protect data.
     'license': 'OPL-1',
     'depends': ['base'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'wizard/hidden_menu_copy_views.xml',
         'views/menu_visibility_rule_views.xml',
         'views/res_users_views.xml',

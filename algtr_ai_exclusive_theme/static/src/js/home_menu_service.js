@@ -2,7 +2,7 @@
 
 import { registry } from "@web/core/registry";
 import { Mutex } from "@web/core/utils/concurrency";
-import { ControllerNotFoundError } from "@web/webclient/actions/action_service";
+import { ControllerNotFoundError } from "@web/webclient/actions/action_plugin";
 import { router } from "@web/core/browser/router";
 
 /**

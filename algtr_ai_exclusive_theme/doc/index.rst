@@ -1,13 +1,13 @@
 Executive Theme
 =================
 
-A modern, customizable home screen for Odoo 19 Community - a clean grid of all
+A modern, customizable home screen for Odoo 20 Community - a clean grid of all
 your apps with theme colours, a personal wallpaper and drag-and-drop ordering.
 
 Installation
 ------------
 
-1. Copy the ``ai_exclusive_theme`` folder into your custom addons path.
+1. Copy the ``algtr_ai_exclusive_theme`` folder into your custom addons path.
 2. Restart the Odoo server.
 3. Open the **Apps** menu and click **Update Apps List**.
 4. Search for **Executive Theme** and click **Install**.
@@ -50,5 +50,5 @@ we read every message.
 
 Website: https://alligatorinfosoft.com/
 
-Compatible with Odoo 19.0 Community only. Not compatible with Odoo Enterprise or
+Compatible with Odoo 20.0 Community only. Not compatible with Odoo Enterprise or
 Odoo.sh (Odoo.sh runs Enterprise).

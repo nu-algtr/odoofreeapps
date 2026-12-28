@@ -1,6 +1,6 @@
 # Activity Workday Deadline
 
-Moves the activity deadlines calculated by Odoo 19 to a working day. Depends on
+Moves the activity deadlines calculated by Odoo 20 to a working day. Depends on
 `mail` and `resource`, so it runs on Community and Enterprise.
 
 ## Use
@@ -18,7 +18,7 @@ Deadline:
 
 | Deadline | Moves to |
 |---|---|
-| Activity type, next activity of a chain | next working day |
+| Activity type, suggested next activity | next working day |
 | Plan step after the plan date | next working day |
 | Plan step before the plan date | previous working day, or the next one if that is already past |
 | Automation rule or server action | next working day |

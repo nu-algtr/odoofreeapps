@@ -99,15 +99,15 @@ class ResPartner(models.Model):
     def _compute_approval_buttons(self):
         is_approver = self._current_user_is_approver()
         may_reset = is_approver or self.env.user.has_group(
-            'partner_extension.group_partner_set_to_draft')
+            'algtr_is_customer_is_vendor.group_partner_set_to_draft')
         for partner in self:
             partner.is_button_visible = is_approver
             partner.button_visible_draft = may_reset
 
-    @api.depends('complete_name', 'email', 'vat', 'state_id', 'country_id',
-                 'commercial_company_name', 'customer_code', 'vendor_code', 'city')
+    @api.depends('complete_name', 'email', 'vat', 'additional_identifiers',
+                 'state_id', 'country_id', 'customer_code', 'vendor_code', 'city')
     @api.depends_context(
-        'show_address', 'partner_show_db_id', 'show_email', 'show_vat', 'lang',
+        'show_address', 'partner_show_db_id', 'show_email', 'show_identifier', 'lang',
         'formatted_display_name', 'show_code_city',
     )
     def _compute_display_name(self):
@@ -116,7 +116,7 @@ class ResPartner(models.Model):
         if context.get('formatted_display_name'):
             return
         for partner in self:
-            if context.get('show_vat') and partner.vendor_code:
+            if context.get('show_identifier') and partner.vendor_code:
                 partner.display_name = f'[{partner.vendor_code}] {partner.display_name}'
             elif context.get('show_code_city'):
                 name = partner.display_name
@@ -134,7 +134,7 @@ class ResPartner(models.Model):
         """Fields that may not change while the partner is approved."""
         return [
             # identity
-            'name', 'company_type', 'is_company', 'parent_id', 'company_name',
+            'name', 'is_company', 'parent_id',
             'function', 'title', 'type', 'lang', 'ref', 'industry_id',
             'category_id',
             'user_id', 'website',
@@ -145,7 +145,7 @@ class ResPartner(models.Model):
             'is_customer', 'is_vendor', 'is_employee', 'customer_code',
             'vendor_code', 'employee_code', 'customers_vendor_code',
             # fiscal
-            'vat', 'company_registry',
+            'vat', 'additional_identifiers',
             # banking
             'bank_name', 'account_no',
             # accounting properties
@@ -198,6 +198,13 @@ class ResPartner(models.Model):
         self._check_approved_lock(vals)
         return super().write(vals)
 
+    def _commercial_sync_to_descendants(self, fields_to_sync=None):
+        # Contacts carry the tax details of their company, approved or not. Odoo
+        # calls this as superuser, once the change of the company is accepted.
+        if self.env.su:
+            self = self._bypass_approved_lock()
+        return super(ResPartner, self)._commercial_sync_to_descendants(fields_to_sync)
+
     # ------------------------------------------------------------------
     # Overrides
     # ------------------------------------------------------------------
@@ -232,16 +239,10 @@ class ResPartner(models.Model):
         account_number = vals.get('account_no')
         if not account_number:
             return
-        bank = self.env['res.bank']
-        bank_name = vals.get('bank_name')
-        if bank_name:
-            bank = bank.search([('name', '=', bank_name)], limit=1)
-            if not bank:
-                bank = bank.sudo().create({'name': bank_name})
         self.env['res.partner.bank'].sudo().create({
-            'acc_number': account_number,
+            'account_number': account_number,
             'partner_id': self.id,
-            'bank_id': bank.id or False,
+            'bank_name': vals.get('bank_name'),
         })
 
     # ------------------------------------------------------------------
@@ -253,6 +254,8 @@ class ResPartner(models.Model):
         self._check_approval_rights()
         self._check_mandatory_before_approval()
 
+        # Before the approval itself becomes the last change.
+        recipients = self.create_uid.partner_id | self.write_uid.partner_id
         self._bypass_approved_lock().write({
             'state': 'approved',
             'is_approved': True,
@@ -261,7 +264,6 @@ class ResPartner(models.Model):
         self._assign_partner_codes()
         self._clear_partner_approval_activities()
 
-        recipients = (self.create_uid.partner_id | self.write_uid.partner_id)
         self.message_post(
             body=_('Partner %s has been approved.', self.display_name),
             message_type='notification',
@@ -271,14 +273,18 @@ class ResPartner(models.Model):
         )
         return True
 
+    def _get_partner_approval_activities(self):
+        """Open approval requests. To-Dos that people planned are not automated."""
+        return self.env['mail.activity'].search([
+            ('res_model', '=', 'res.partner'),
+            ('res_id', 'in', self.ids),
+            ('activity_type_id', '=', self.env.ref('mail.mail_activity_data_todo').id),
+            ('automated', '=', True),
+        ])
+
     def _clear_partner_approval_activities(self):
-        for partner in self:
-            activities = self.env['mail.activity'].search([
-                ('res_model', '=', 'res.partner'),
-                ('res_id', '=', partner.id),
-                ('activity_type_id', '=', self.env.ref('mail.mail_activity_data_todo').id),
-            ])
-            activities.action_feedback(feedback=_("Handled via approval action."))
+        self._get_partner_approval_activities().action_feedback(
+            feedback=_("Handled via approval action."))
 
     def button_ask_partner_approval(self):
         self.ensure_one()
@@ -289,15 +295,17 @@ class ResPartner(models.Model):
                 ' Administrator to configure Partner Approvers.'))
 
         template = self.env.ref(
-            'partner_extension.mail_template_partner_approval_request',
+            'algtr_is_customer_is_vendor.mail_template_partner_approval_request',
             raise_if_not_found=False)
-        for approver in approvers.filtered('email'):
-            if template:
-                template.send_mail(
-                    self.id, force_send=True,
-                    email_values={'email_to': approver.email})
+        mailed = approvers.filtered('email') if template else approvers.browse()
+        for approver in mailed:
+            template.send_mail(
+                self.id, force_send=True,
+                email_values={'email_to': approver.email})
 
-        for approver_user in self.env.company.partner_approver_ids:
+        # Asking again is a reminder: no second activity.
+        already_asked = self._get_partner_approval_activities().user_id
+        for approver_user in self.env.company.partner_approver_ids - already_asked:
             self.activity_schedule(
                 'mail.mail_activity_data_todo',
                 user_id=approver_user.id,
@@ -311,14 +319,14 @@ class ResPartner(models.Model):
             message_type='notification',
             subtype_xmlid='mail.mt_note',
             author_id=self.env.user.partner_id.id,
-            partner_ids=approvers.ids,
+            partner_ids=(approvers - mailed).ids,  # the others got the e-mail above
         )
         return True
 
     def button_draft(self):
         self.ensure_one()
         if not (self._current_user_is_approver() or self.env.user.has_group(
-                'partner_extension.group_partner_set_to_draft')):
+                'algtr_is_customer_is_vendor.group_partner_set_to_draft')):
             raise UserError(_(
                 'You can not set this Partner to draft state. Only Partner'
                 ' Approvers can set it to draft for editing purpose.'))
@@ -374,20 +382,18 @@ class ResPartner(models.Model):
             values = {}
             if partner.is_vendor and not partner.vendor_code:
                 values['vendor_code'] = partner._next_code(
-                    'partner_extension.vendor_sequence',
-                    'partner_extension.seq_vendor_code', _('Vendor'))
+                    'algtr_is_customer_is_vendor.vendor_sequence',
+                    'algtr_is_customer_is_vendor.seq_vendor_code', _('Vendor'))
             if partner.is_customer and not partner.customer_code:
                 values['customer_code'] = partner._next_code(
-                    'partner_extension.customer_sequence',
-                    'partner_extension.seq_customer_code', _('Customer'))
+                    'algtr_is_customer_is_vendor.customer_sequence',
+                    'algtr_is_customer_is_vendor.seq_customer_code', _('Customer'))
             if values:
                 partner._bypass_approved_lock().write(values)
 
     def _next_code(self, parameter, fallback_xmlid, label):
-        sequence_id = self.env['ir.config_parameter'].sudo().get_param(parameter)
-        sequence = self.env['ir.sequence']
-        if sequence_id and str(sequence_id).isdigit():
-            sequence = sequence.browse(int(sequence_id)).exists()
+        sequence_id = self.env['ir.config_parameter'].sudo().get_int(parameter)
+        sequence = self.env['ir.sequence'].browse(sequence_id or []).exists()
         if not sequence:
             sequence = self.env.ref(fallback_xmlid, raise_if_not_found=False)
         if not sequence:

@@ -8,7 +8,7 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 

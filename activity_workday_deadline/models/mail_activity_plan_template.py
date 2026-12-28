@@ -24,8 +24,8 @@ class MailActivityPlanTemplate(models.Model):
             return on_demand_user
         if self.responsible_id:
             return self.responsible_id
-        model, record_id = self.env.context.get('workday_record') or (False, False)
+        model, record_id, user_fname = self.env.context.get('workday_record') or (False, False, False)
         if not record_id:
             return self.env['res.users']
         record = self.env[model].browse(record_id)
-        return self._determine_responsible(on_demand_user, record)['responsible'] or self.env['res.users']
+        return self._determine_responsible(on_demand_user, user_fname, record)['responsible'] or self.env['res.users']

@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { user } from "@web/core/user";
 import { browser } from "@web/core/browser/browser";
@@ -16,10 +16,9 @@ import { session } from "@web/session";
  */
 export class HomePrefsSelector extends Component {
     static template = "exclusive_theme.HomePrefsSelector";
-    static props = {};
 
     setup() {
-        this.state = useState({
+        this.state = proxy({
             ht_home_hero: user.settings.ht_home_hero === true,
             ht_home_tools: user.settings.ht_home_tools === true,
         });
@@ -27,8 +26,8 @@ export class HomePrefsSelector extends Component {
 
     get options() {
         return [
-            { field: "ht_home_hero", label: _t("Greeting"), icon: "fa-user-o" },
-            { field: "ht_home_tools", label: _t("Search"), icon: "fa-search" },
+            { field: "ht_home_hero", label: _t("Greeting"), icon: "person" },
+            { field: "ht_home_tools", label: _t("Search"), icon: "search" },
         ];
     }
 

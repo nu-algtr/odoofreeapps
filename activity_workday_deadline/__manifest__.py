@@ -1,20 +1,20 @@
 {
     'name': 'Activity Workday Deadline',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Productivity/Discuss',
     'summary': (
         'Activity deadlines skip weekends, public holidays and, if you want, '
         'the time off of the assigned employee.'
     ),
     'description': """
-Activity Workday Deadline for Odoo 19
+Activity Workday Deadline for Odoo 20
 =====================================
 
 Deadlines calculated by Odoo land on a day when someone is at work.
 
 Key features
 ------------
-* Activity types, chained activities, plans and automation rules
+* Activity types, suggested next activities, plans and automation rules
 * Time off approvals and document requests, when those apps are installed
 * Follows the working hours and public holidays of the document's company
 * Optional: follow the working hours and time off of the assigned employee

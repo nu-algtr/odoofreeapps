@@ -14,8 +14,8 @@ class ResConfigSettings(models.TransientModel):
     # two of them would overwrite each other on save.
     activity_workday_calendar_id = fields.Many2one(
         related='company_id.resource_calendar_id', string='Current Working Hours')
-    activity_workday_flexible = fields.Boolean(
-        related='company_id.resource_calendar_id.flexible_hours')
+    activity_workday_calendar_type = fields.Selection(
+        related='company_id.resource_calendar_id.calendar_type')
 
     def action_activity_workday_holidays(self):
         """ Public holidays that count for this company. """

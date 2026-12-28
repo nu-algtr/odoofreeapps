@@ -2,7 +2,7 @@ from odoo import fields, models
 
 
 class ResPartnerTitle(models.Model):
-    """Re-created here: Odoo 19 removed res.partner.title from base.
+    """Re-created here: res.partner.title is not in base since Odoo 19.
 
     Same shape as the model base used to ship, so Odoo 14 title data maps
     across unchanged.

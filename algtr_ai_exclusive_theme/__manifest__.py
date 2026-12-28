@@ -8,20 +8,20 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 
 {
     'name': 'Executive Theme',
-    'version': '19.0.1.5.1',
+    'version': '20.0.1.5.1',
     'category': 'Themes/Backend',
     'summary': 'Odoo backend theme: modern home screen & app launcher with full dark mode + dark palette customization, custom colors, wallpaper, quick app search and drag-and-drop app ordering',
     'description': """
 Executive Theme
 =================
 
-A modern, customizable home screen for Odoo 19 with theme color management and 
+A modern, customizable home screen for Odoo 20 with theme color management and 
 personalized app organization.
 
 Features
@@ -71,7 +71,7 @@ Go to Settings → Executive Theme to customize:
 
 Compatibility
 -------------
-- Odoo 19.0 Community Edition only
+- Odoo 20.0 Community Edition only
 - Not compatible with Odoo Enterprise or Odoo.sh (Odoo.sh runs Enterprise)
 - All standard Odoo Community modules
 
@@ -86,7 +86,7 @@ Website: https://alligatorinfosoft.com/
     'currency': 'USD',
     'depends': ['web', 'base'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/webclient_templates.xml',
         'views/home_screen_views.xml',
         'views/wallpaper_wizard_views.xml',
@@ -99,15 +99,15 @@ Website: https://alligatorinfosoft.com/
             (
                 'before',
                 'web/static/src/scss/bootstrap_overridden.scss',
-                'ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.scss'
+                'algtr_ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.scss'
             ),
         ],
         'web._assets_primary_variables': [
-            ('prepend', 'ai_exclusive_theme/static/src/scss/colors.scss'),
+            ('prepend', 'algtr_ai_exclusive_theme/static/src/scss/colors.scss'),
             (
                 'before',
-                'ai_exclusive_theme/static/src/scss/colors.scss',
-                'ai_exclusive_theme/static/src/scss/colors_light.scss'
+                'algtr_ai_exclusive_theme/static/src/scss/colors.scss',
+                'algtr_ai_exclusive_theme/static/src/scss/colors_light.scss'
             ),
         ],
         # Full backend dark mode: the dark palette recompiles the backend and
@@ -115,51 +115,51 @@ Website: https://alligatorinfosoft.com/
         'web.assets_web_dark': [
             (
                 'after',
-                'ai_exclusive_theme/static/src/scss/colors.scss',
-                'ai_exclusive_theme/static/src/scss/colors_dark.scss'
+                'algtr_ai_exclusive_theme/static/src/scss/colors.scss',
+                'algtr_ai_exclusive_theme/static/src/scss/colors_dark.scss'
             ),
             # Enterprise-copy dark: inverted tint/shade (every derived hover,
             # subtle bg and emphasis flips correctly) + dark Bootstrap pins.
             (
                 'after',
                 'web/static/lib/bootstrap/scss/_functions.scss',
-                'ai_exclusive_theme/static/src/scss/bs_functions_overridden_ht.dark.scss'
+                'algtr_ai_exclusive_theme/static/src/scss/bs_functions_overridden_ht.dark.scss'
             ),
             (
                 'before',
-                'ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.scss',
-                'ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.dark.scss'
+                'algtr_ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.scss',
+                'algtr_ai_exclusive_theme/static/src/scss/bootstrap_overridden_ht.dark.scss'
             ),
-            'ai_exclusive_theme/static/src/scss/dark_overrides.scss',
+            'algtr_ai_exclusive_theme/static/src/scss/dark_overrides.scss',
         ],
         # Website front-end: the editors' apps grid becomes a "Go to Home"
         # arrow. Client-side so ``website`` stays an optional dependency, in
         # the minimal (eager) bundle so it applies before the page shows it.
         'web.assets_frontend_minimal': [
-            'ai_exclusive_theme/static/src/js/frontend_home_arrow.js',
+            'algtr_ai_exclusive_theme/static/src/js/frontend_home_arrow.js',
         ],
         'web.assets_frontend_lazy': [
-            ('remove', 'ai_exclusive_theme/static/src/js/frontend_home_arrow.js'),
+            ('remove', 'algtr_ai_exclusive_theme/static/src/js/frontend_home_arrow.js'),
         ],
         'web.assets_backend': [
-            'ai_exclusive_theme/static/src/scss/home_screen_colors.scss',
-            'ai_exclusive_theme/static/src/scss/home_screen.scss',
-            'ai_exclusive_theme/static/src/scss/enterprise_base.scss',
-            'ai_exclusive_theme/static/src/scss/color_field.scss',
-            'ai_exclusive_theme/static/src/scss/color_settings.scss',
-            'ai_exclusive_theme/static/src/xml/navbar.xml',
-            'ai_exclusive_theme/static/src/xml/home_screen.xml',
-            'ai_exclusive_theme/static/src/xml/color_field.xml',
-            'ai_exclusive_theme/static/src/xml/color_scheme_menu.xml',
-            'ai_exclusive_theme/static/src/xml/home_prefs_menu.xml',
-            'ai_exclusive_theme/static/src/js/home_menu_service.js',
-            'ai_exclusive_theme/static/src/js/navbar_patch.js',
-            'ai_exclusive_theme/static/src/js/webclient_patch.js',
-            'ai_exclusive_theme/static/src/js/home_screen.js',
-            'ai_exclusive_theme/static/src/js/color_field.js',
-            'ai_exclusive_theme/static/src/js/color_scheme_service.js',
-            'ai_exclusive_theme/static/src/js/color_scheme_menu.js',
-            'ai_exclusive_theme/static/src/js/home_prefs_menu.js',
+            'algtr_ai_exclusive_theme/static/src/scss/home_screen_colors.scss',
+            'algtr_ai_exclusive_theme/static/src/scss/home_screen.scss',
+            'algtr_ai_exclusive_theme/static/src/scss/enterprise_base.scss',
+            'algtr_ai_exclusive_theme/static/src/scss/color_field.scss',
+            'algtr_ai_exclusive_theme/static/src/scss/color_settings.scss',
+            'algtr_ai_exclusive_theme/static/src/xml/navbar.xml',
+            'algtr_ai_exclusive_theme/static/src/xml/home_screen.xml',
+            'algtr_ai_exclusive_theme/static/src/xml/color_field.xml',
+            'algtr_ai_exclusive_theme/static/src/xml/color_scheme_menu.xml',
+            'algtr_ai_exclusive_theme/static/src/xml/home_prefs_menu.xml',
+            'algtr_ai_exclusive_theme/static/src/js/home_menu_service.js',
+            'algtr_ai_exclusive_theme/static/src/js/navbar_patch.js',
+            'algtr_ai_exclusive_theme/static/src/js/webclient_patch.js',
+            'algtr_ai_exclusive_theme/static/src/js/home_screen.js',
+            'algtr_ai_exclusive_theme/static/src/js/color_field.js',
+            'algtr_ai_exclusive_theme/static/src/js/color_scheme_service.js',
+            'algtr_ai_exclusive_theme/static/src/js/color_scheme_menu.js',
+            'algtr_ai_exclusive_theme/static/src/js/home_prefs_menu.js',
         ],
     },
     # Store gallery (first image = card thumbnail). Lead with the designed banner,

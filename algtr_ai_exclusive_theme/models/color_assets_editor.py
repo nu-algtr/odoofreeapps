@@ -8,7 +8,7 @@
 #    This module is licensed under the Odoo Proprietary License v1.0
 #    (OPL-1). You may not copy, modify, distribute or sell this
 #    software without a valid license purchased from Alligator Infosoft.
-#    Full text: https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps
+#    Full text: https://www.odoo.com/documentation/20.0/legal/licenses.html#odoo-apps
 #
 ###############################################################################
 
@@ -18,12 +18,21 @@ Handles SCSS color variable management and asset replacement.
 """
 
 import re
-import base64
 
 from odoo import models, api
+from odoo.exceptions import ValidationError
 from odoo.tools import misc
 
 from odoo.addons.base.models.assetsbundle import EXTENSIONS
+
+
+# a CSS colour and nothing else: the value is written as is into the SCSS of
+# the backend, where anything else would inject styles
+COLOR_RE = re.compile(
+    r'^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})'
+    r'|(?:rgba?|hsla?)\([0-9.,%\s/+-]{1,60}\)'
+    r'|[a-zA-Z]{3,30})$'
+)
 
 
 class ColorAssetsEditor(models.AbstractModel):
@@ -76,7 +85,7 @@ class ColorAssetsEditor(models.AbstractModel):
                 custom_url
             )
             if attachment:
-                return base64.b64decode(attachment.datas)
+                return attachment.raw.content
         with misc.file_open(url.strip('/'), 'rb', filter_ext=EXTENSIONS) as f:
             return f.read()
 
@@ -103,7 +112,7 @@ class ColorAssetsEditor(models.AbstractModel):
     def _save_color_asset(self, url, bundle, content):
         custom_url = self._get_custom_colors_url(url, bundle)
         asset_url = url[1:] if url.startswith(('/', '\\')) else url
-        datas = base64.b64encode((content or '\n').encode('utf-8'))
+        raw = (content or '\n').encode('utf-8')
         custom_attachment = self._get_colors_attachment(
             custom_url
         )
@@ -112,14 +121,14 @@ class ColorAssetsEditor(models.AbstractModel):
             # the login page compiles bundles as the anonymous user, and a
             # private custom SCSS breaks that compilation with
             # "Could not get content for /_custom/...".
-            custom_attachment.write({'datas': datas, 'public': True})
-            self.env.registry.clear_cache('assets')
+            custom_attachment.write({'raw': raw, 'public': True})
+            self.env.transaction.invalidate_ormcache('assets')
         else:
             attachment_values = {
                 'name': url.split('/')[-1],
                 'type': 'binary',
                 'mimetype': 'text/scss',
-                'datas': datas,
+                'raw': raw,
                 'url': custom_url,
                 # Anonymous pages (login) must be able to read it when the
                 # bundle compiles — see the note on the write branch above.
@@ -164,6 +173,12 @@ class ColorAssetsEditor(models.AbstractModel):
         )
 
     def replace_color_variables_values(self, url, bundle, variables):
+        for variable in variables:
+            if not isinstance(variable['value'], str) or not COLOR_RE.match(variable['value'].strip()):
+                raise ValidationError(self.env._(
+                    "%(value)s is not a valid colour: use a hexadecimal code such as #714B67.",
+                    value=variable['value'] or self.env._("An empty value"),
+                ))
         original = self._get_colors_from_url(url, bundle).decode('utf-8')
         content = self._replace_color_variables(original, variables)
         self._save_color_asset(url, bundle, content)

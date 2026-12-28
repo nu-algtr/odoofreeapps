@@ -6,6 +6,7 @@ class MenuVisibilityRule(models.Model):
     _name = 'menu.visibility.rule'
     _description = 'Menu Visibility Rule'
     _order = 'name, id'
+    _clear_cache_name = 'default'  # the visible menus are cached
 
     name = fields.Char(required=True)
     active = fields.Boolean(default=True)
@@ -48,19 +49,3 @@ class MenuVisibilityRule(models.Model):
             ('except_user_ids', 'not in', user.ids),
             ('except_group_ids', 'not in', group_ids),
         ])
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        rules = super().create(vals_list)
-        self.env.registry.clear_cache()
-        return rules
-
-    def write(self, vals):
-        res = super().write(vals)
-        self.env.registry.clear_cache()
-        return res
-
-    def unlink(self):
-        res = super().unlink()
-        self.env.registry.clear_cache()
-        return res
