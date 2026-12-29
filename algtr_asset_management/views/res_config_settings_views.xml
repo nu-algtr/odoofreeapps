@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.algtr_asset_management</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <!-- a block of its own: the default accounts are hidden from the administrators of Odoo Community -->
+            <block id="account_vendor_bills" position="after">
+            <block title="Assets" id="algtr_assets">
+                <setting string="Asset gains and losses" company_dependent="1"
+                         help="Accounts booking the difference between the sale price and the book value of sold or disposed assets.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="asset_gain_account_id" string="Gain" class="col-lg-4 o_light_label"/>
+                            <field name="asset_gain_account_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="asset_loss_account_id" string="Loss" class="col-lg-4 o_light_label"/>
+                            <field name="asset_loss_account_id"/>
+                        </div>
+                    </div>
+                </setting>
+                <setting string="Book asset disposals gross" company_dependent="1"
+                         help="The sale price and the book value of a sold or disposed asset on accounts of their own, instead of their difference as a gain or a loss.">
+                    <field name="asset_disposal_gross"/>
+                    <div class="content-group" invisible="not asset_disposal_gross">
+                        <div class="row mt8">
+                            <label for="asset_disposal_proceeds_account_id" string="Proceeds" class="col-lg-4 o_light_label"/>
+                            <field name="asset_disposal_proceeds_account_id" required="asset_disposal_gross"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="asset_disposal_cost_account_id" string="Cost" class="col-lg-4 o_light_label"/>
+                            <field name="asset_disposal_cost_account_id" required="asset_disposal_gross"/>
+                        </div>
+                    </div>
+                </setting>
+            </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>
