@@ -24,8 +24,7 @@ Key features
 * Asset groups, custom properties and standard categories
 * Depreciation Schedule in PDF and Assets Analysis
 
-This module is based on "Odoo Assets Management" (om_account_asset) by
-Odoo Mates and Odoo SA, published under LGPL-3.
+Includes code by Odoo Mates and Odoo SA, published under LGPL-3.
 """,
     'author': 'Alligator Infosoft, Odoo Mates, Odoo SA',
     'website': 'https://alligatorinfosoft.com/',

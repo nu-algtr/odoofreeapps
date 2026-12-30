@@ -37,8 +37,7 @@ msgid ""
 "* Asset groups, custom properties and standard categories\n"
 "* Depreciation Schedule in PDF and Assets Analysis\n"
 "\n"
-"This module is based on \"Odoo Assets Management\" (om_account_asset) by\n"
-"Odoo Mates and Odoo SA, published under LGPL-3.\n"
+"Includes code by Odoo Mates and Odoo SA, published under LGPL-3.\n"
 msgstr ""
 
 #. module: algtr_asset_management

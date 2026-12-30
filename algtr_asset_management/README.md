@@ -23,32 +23,13 @@ Asset register for Odoo 20. Depends on `account` only. License: LGPL-3.
 
 ## Credits
 
-Based on [*Odoo 20 Assets Management* (`om_account_asset`) 2.4.16](https://apps.odoo.com/apps/modules/20.0/om_account_asset)
-by Odoo Mates and Odoo SA, LGPL-3. Modified by Alligator Infosoft, December 2026.
+Includes code by Odoo Mates and Odoo SA, LGPL-3. Modified by Alligator Infosoft, December 2026.
 
-### Changes from `om_account_asset`
+## Notes
 
-- `account.asset.group` is `account.asset.asset.group`, `asset.modify` is `account.asset.asset.modify` and
-  `account.move.asset_ids` is `depreciable_asset_ids`: the original names are also used by `account_asset` of Odoo
-  Enterprise.
-- An asset sold or disposed of with entries still waiting for their date (a date in the future, or a paused asset) is
-  depreciated up to that date first. Those entries were deleted, so the gain or loss was wrong.
-- Assets created from bills are named after the product and the description of the line.
-- A sold or disposed asset shows a residual value and a book value of zero.
-- The *Assets* menu is under Configuration, Accounting, and the asset accounts have their own block in the settings: both
-  were hidden from the administrators of Odoo Community. The analytic distribution of the categories is shown to the
-  users of Analytic Accounting only: the others got an access error.
-- A bookkeeper can post or reverse the entry that closes or reopens an asset. The buttons changing an asset are hidden
-  from the users who may only read it.
-- *Create Standard Categories* leaves an account empty when the chart has no depreciation account, instead of
-  suggesting another one.
-- A period of zero months is refused. The end date of a bill line follows the yearly rate of its category.
-- Texts are translated without error for users who have no language set.
-- Removed: the links to other apps of Odoo Mates, an unused stylesheet and the migrations of the original module.
-
-Do not install it in the same database as `om_account_asset`: they share most model names.
-
-Deferred revenue categories (type *Sale*) have logic but no menu, as in the original module.
+- Do not install it in the same database as another community asset module that uses the same model names.
+- It can be installed next to `account_asset` of Odoo Enterprise: the model names they would share are different here.
+- Deferred revenue categories (type *Sale*) have logic but no menu.
 
 ### Upgrade from the Odoo 19 version
 

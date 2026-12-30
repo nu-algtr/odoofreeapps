@@ -11,7 +11,7 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 @tagged('post_install', '-at_install')
 class TestAssetFixes(AccountTestInvoicingCommon):
-    """ What this module does differently from om_account_asset, the module it is based on. """
+    """ Naming, access rights, disposals and other rules specific to this module. """
 
     @classmethod
     def setUpClass(cls):
