@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_cost_history_manager,product.cost.history manager,model_product_cost_history,stock.group_stock_manager,1,0,0,0
+access_product_cost_at_date_manager,product.cost.at.date manager,model_product_cost_at_date,stock.group_stock_manager,1,1,1,1
